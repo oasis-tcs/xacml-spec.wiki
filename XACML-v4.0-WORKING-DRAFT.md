@@ -480,7 +480,7 @@ The major actors in the XACML domain are shown in the data-flow diagram of [Figu
 
 ###### Figure 1 - Data-flow diagram
 
-![data-flow diagram](images/DataFlowDiagram.png)
+![data-flow diagram](https://github.com/oasis-tcs/xacml-spec/blob/3763b4551e92bb6813aa3ffbfe627cb991f6e24d/images/DataFlowDiagram.png)
 
 * Note: some of the data-flows shown in the diagram may be facilitated by a repository. For instance, the communications between the **_context handler_** and the **_PIP_** or the communications between the **_PDP_** and the **_PAP_** may be facilitated by a repository. The XACML specification is not intended to place restrictions on the location of any such repository, or indeed to prescribe a particular communication protocol for any of the data-flows.
 
@@ -507,7 +507,7 @@ XACML is intended to be suitable for a variety of application environments. The 
 
 ###### Figure 2 - XACML context
 
-![context](images/Context.png)
+![context](https://github.com/oasis-tcs/xacml-spec/blob/3763b4551e92bb6813aa3ffbfe627cb991f6e24d/images/Context.png)
 
 Note: The **_PDP_** is not required to operate directly on the XACML representation of a **_policy_**. It may operate directly on an alternative representation.
 
@@ -527,7 +527,7 @@ These are described in the following sub-sections.
 
 ###### Figure 3 - Policy language model
 
-![policy language model](images/PolicyLanguageModel.png)
+![policy language model](https://github.com/oasis-tcs/xacml-spec/blob/3763b4551e92bb6813aa3ffbfe627cb991f6e24d/images/PolicyLanguageModel.png)
 
 ### 3.3.1 Rule
 
