@@ -74,7 +74,7 @@ If there is at least one Datatype with a non-meta property (cf. next section *UM
             ...
 		</xs:restriction>
 	 </xs:simpleType>
-     ```
+```
 
 This covers the following XML types / elements used in XACML schema: 
 - xacml:Decision / xacml:DecisionType.
