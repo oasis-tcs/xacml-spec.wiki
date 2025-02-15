@@ -174,7 +174,7 @@ Else (`Foo` is not `anonymized`):
      <xs:complexType name="FooType">...</xs:complexType>
     ```
 
-1. Plus, this `xs:element` must also have the attribute `abstract="true"` specified if the UML Datatype is abstract as mentioned before:
+1. Plus, if the UML Datatype is *abstract* (as defined earlier), this `xs:element` must also have the attribute `abstract="true"` specified:
 
     ```xml
     <xs:element name="Foo" type="xacml:FooType" abstract="true"/>
@@ -185,7 +185,7 @@ Else (`Foo` is not `anonymized`):
     - xacml:ExpressionType / xacml:Expression.
 
 
-1. Plus, if `Foo` inherits from a Datatype `Bar` and a global element named `Bar` is defined according to the the mapping rule #5 above, then add the `substitutionGroup="xacml:Bar"` attribute: 
+1. Plus, if `Foo` inherits from a Datatype `Bar` and a global element named `Bar` is defined according to the mapping rule #5 above, then add the `substitutionGroup="xacml:Bar"` attribute: 
     ```xml
     <xs:element name="Foo" type="xacml:FooType" substitutionGroup="xacml:Bar"/>
     <xs:complexType name="FooType">
@@ -525,7 +525,7 @@ Else (`Foo` is not `anonymized`):
             ```
 
 1. Property mapping rules: for each property in the UML Datatype,
-    - 1.1. The Property is mapped to a JSON property in the JSON object type definition as follows:
+    - 5.1. The Property is mapped to a JSON property in the JSON object type definition as follows:
         - The JSON property name is the same as the UML property name.
             > [!NOTE]  
             > *Should we use Pascal case like the XACML/XML schema instead? Isn't this awkward for JSON?*
@@ -541,7 +541,7 @@ Else (`Foo` is not `anonymized`):
             ```json
                { "$ref": "#/$defs/Foo" }
             ```
-    - 1.2. The property's multiplicity is mapped as follows:
+    - 5.2. The property's multiplicity is mapped as follows:
         - `0..1`: do not include the property name in the `required` array of the subschema definition;
             ```json
                 "properties": {
@@ -599,7 +599,7 @@ Else (`Foo` is not `anonymized`):
                 },
                 "required": ["myProperty", ...]
             ```  
-    - 1.3. If the UML property has a default value, use the `default` keyword in JSON schema to specify the default value as well.
+    - 5.3. If the UML property has a default value, use the `default` keyword in JSON schema to specify the default value as well.
 
 
 1. If the UML Datatype `Foo` is stereotyped as `<<AnyMetaProperty>>` (allows any meta-property besides defined ones if there is any, i.e. any JSON property may be added), then set `"additionalProperties"=true` in Foo's subschema.
