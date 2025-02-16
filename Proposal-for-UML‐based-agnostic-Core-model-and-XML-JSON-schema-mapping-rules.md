@@ -16,7 +16,7 @@ The next sections detail the mapping rules for mapping this UML model to the XML
 
 ## UML standard types
 
-Mapping rules for standard UML:
+Mapping rules for standard UML primitive types:
 
 |UML    |XML schema|JSON schema|
 |-------|----------|-----------|
