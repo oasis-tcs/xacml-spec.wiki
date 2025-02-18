@@ -301,47 +301,35 @@ Else (`Foo` is not `anonymized`):
 			"anyOf": 
 			[
 				{
-					"type": "boolean"
-				},
-
-				{
-					"type": "number"
-				},
-
-				{
-					"type": "string"
-				},
-
-				{
-					"type": "object"
-				},
-				{
 					"type": "array",
 					"items": 
 					{
 						"type": "boolean"
 					},
-
 					"minItems": 0
 				},
-
 				{
 					"type": "array",
 					"items": 
 					{
-						"type": ["string","number"]
+						"type": ["number"]
 					},
-
 					"minItems": 0
 				},
-
+                                {
+					"type": "array",
+					"items": 
+					{
+						"type": ["string"]
+					},
+					"minItems": 0
+				},
 				{
 					"type": "array",
 					"items": 
 					{
 						"type": "object"
 					},
-
 					"minItems": 0
 				}
 			]
@@ -359,7 +347,6 @@ Else (`Foo` is not `anonymized`):
 					"type": "string",
 					"format": "uri-reference"
 				},
-
 				"Issuer": 
 				{
 					"type": "string"
@@ -373,7 +360,8 @@ Else (`Foo` is not `anonymized`):
 				"DataType": 
 				{
 					"type": "string",
-					"format": "uri-reference"
+					"format": "uri-reference",
+                                        "default": "http://www.w3.org/2001/XMLSchema#string"
 				},
 
 				"Value": 
