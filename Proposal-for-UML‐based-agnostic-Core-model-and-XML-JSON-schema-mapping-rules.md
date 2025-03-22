@@ -1,6 +1,6 @@
 To support the discussion [#38](https://github.com/oasis-tcs/xacml-spec/discussions/38), here is a UML class diagram proposed as agnostic model for the Policy syntax, based on current XACML 4.0 draft schema and latest issues (Request/Response data models still need to be added to get a complete XACML model):
 
-![UML class diagram](https://github.com/user-attachments/assets/e3a90539-041d-4fc7-906d-0c362a661949)
+![UML class diagram](https://github.com/user-attachments/assets/a748a46c-7892-4cad-8ba6-010923d67588)
 
 This class diagram relies on the new UML profile below for the definitions of the custom stereotypes (`RestrictedString`, `Meta`, etc.): 
 
