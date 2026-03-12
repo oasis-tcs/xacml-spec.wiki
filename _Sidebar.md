@@ -10,7 +10,7 @@
 
 **[[Guide Home and Contents|JACAL-Home]]**
 
-Foundations
+#### Foundations
 
 - [[Introduction|JACAL-Introduction]]
 - [[Architecture and Evaluation Flow|JACAL-Architecture-and-Evaluation-Flow]]
@@ -18,7 +18,7 @@ Foundations
 - [[Requests and Responses|JACAL-Requests-and-Responses]]
 - [[Authoring Your First Policy|JACAL-Authoring-Your-First-Policy]]
 
-Examples
+#### Examples
 
 - [[1 — Website Content Access|JACAL-Example-1-Website-Content-Access]]
 - [[2 — Admin Console Access|JACAL-Example-2-Admin-Console-Access]]
@@ -31,7 +31,7 @@ Examples
 - [[9 — AI Agent Tool Invocation|JACAL-Example-9-AI-Agent-Tool-Invocation]]
 - [[10 — External Endpoint|JACAL-Example-10-External-Endpoint-Anti-Spoof]]
 
-Reference
+#### Reference
 
 - [[Short ID Expression|JACAL-Short-ID-Expression]]
 - [[Combining Algorithms|JACAL-Combining-Algorithms]]
