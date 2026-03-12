@@ -1,38 +1,40 @@
-## JACAL Practical Guide
+## XACML / ACAL Specifications
 
-**[[Home]]**
-
----
-
-### Foundations
-
-- [[Introduction]]
-- [[Architecture-and-Evaluation-Flow|Architecture & Evaluation Flow]]
-- [[Policy-Authoring-Patterns-and-Pitfalls|Patterns & Pitfalls]]
-- [[Requests-and-Responses|Requests & Responses]]
-- [[Authoring-Your-First-Policy|Authoring Your First Policy]]
+- [[Home]]
+- [[XACML-v4.0-WORKING-DRAFT|XACML v4.0 Working Draft]]
+- [[Proposal-for-UML-based-agnostic-Core-model-and-XML-JSON-schema-mapping-rules|UML-based Core Model Proposal]]
 
 ---
 
-### Examples
+### JACAL Practical Guide
 
-- [[Example-1-Website-Content-Access|1 — Website Content Access]]
-- [[Example-2-Admin-Console-Access|2 — Admin Console Access]]
-- [[Example-3-Self-Service-Profile-Edit|3 — Self-Service Profile Edit]]
-- [[Example-4-SaaS-Tenant-Isolation|4 — SaaS Tenant Isolation]]
-- [[Example-5-API-Gateway-Scope-Authorization|5 — API Gateway Scope]]
-- [[Example-6-Finance-Expense-Approval|6 — Finance Expense Approval]]
-- [[Example-7-Healthcare-Chart-Access|7 — Healthcare Chart Access]]
-- [[Example-8-Break-Glass-Emergency-Override|8 — Break-Glass Override]]
-- [[Example-9-AI-Agent-Tool-Invocation|9 — AI Agent Tool Invocation]]
-- [[Example-10-External-Endpoint-Anti-Spoof|10 — External Endpoint]]
+**[[JACAL-Home|Guide Home & Contents]]**
 
----
+Foundations
 
-### Reference
+- [[JACAL-Introduction|Introduction]]
+- [[JACAL-Architecture-and-Evaluation-Flow|Architecture & Evaluation Flow]]
+- [[JACAL-Policy-Authoring-Patterns-and-Pitfalls|Patterns & Pitfalls]]
+- [[JACAL-Requests-and-Responses|Requests & Responses]]
+- [[JACAL-Authoring-Your-First-Policy|Authoring Your First Policy]]
 
-- [[Short-ID-Expression|Short ID Expression]]
-- [[Combining-Algorithms|Combining Algorithms]]
-- [[Attribute-Sourcing|Attribute Sourcing]]
-- [[Common-Mistakes|Common Mistakes]]
-- [[Glossary]]
+Examples
+
+- [[JACAL-Example-1-Website-Content-Access|1 — Website Content Access]]
+- [[JACAL-Example-2-Admin-Console-Access|2 — Admin Console Access]]
+- [[JACAL-Example-3-Self-Service-Profile-Edit|3 — Self-Service Profile Edit]]
+- [[JACAL-Example-4-SaaS-Tenant-Isolation|4 — SaaS Tenant Isolation]]
+- [[JACAL-Example-5-API-Gateway-Scope-Authorization|5 — API Gateway Scope]]
+- [[JACAL-Example-6-Finance-Expense-Approval|6 — Finance Expense Approval]]
+- [[JACAL-Example-7-Healthcare-Chart-Access|7 — Healthcare Chart Access]]
+- [[JACAL-Example-8-Break-Glass-Emergency-Override|8 — Break-Glass Override]]
+- [[JACAL-Example-9-AI-Agent-Tool-Invocation|9 — AI Agent Tool Invocation]]
+- [[JACAL-Example-10-External-Endpoint-Anti-Spoof|10 — External Endpoint]]
+
+Reference
+
+- [[JACAL-Short-ID-Expression|Short ID Expression]]
+- [[JACAL-Combining-Algorithms|Combining Algorithms]]
+- [[JACAL-Attribute-Sourcing|Attribute Sourcing]]
+- [[JACAL-Common-Mistakes|Common Mistakes]]
+- [[JACAL-Glossary|Glossary]]
