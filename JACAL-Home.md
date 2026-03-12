@@ -34,10 +34,10 @@ builds on concepts established in the preceding chapters.
 | Chapter | What You Will Learn |
 |---------|---------------------|
 | [[JACAL-Introduction]] | What ACAL is, how it evolved from XACML, what JACAL is, the four attribute categories, the four decision outcomes, and the scope of this guide |
-| [[JACAL-Architecture-and-Evaluation-Flow\|Architecture and Evaluation Flow]] | The PEP/PDP/PIP runtime model, the authorization request lifecycle, combining algorithm semantics, deployment patterns, and a full evaluation trace using Example 1 |
-| [[JACAL-Policy-Authoring-Patterns-and-Pitfalls\|Policy Authoring Patterns and Pitfalls]] | Attribute modeling, bag-versus-singleton semantics, `MustBePresent` behavior, function argument order, design patterns with links to examples, and secure defaults |
-| [[JACAL-Requests-and-Responses\|Requests and Responses]] | The JACAL Request and Response document structures with three fully traced request/response exchanges and an obligation response example |
-| [[JACAL-Authoring-Your-First-Policy\|Authoring Your First Policy]] | Step-by-step tutorial: choosing attributes, building a condition expression tree, verifying decisions, and a summary checklist for new policy authors |
+| [[Architecture and Evaluation Flow\|JACAL-Architecture-and-Evaluation-Flow]] | The PEP/PDP/PIP runtime model, the authorization request lifecycle, combining algorithm semantics, deployment patterns, and a full evaluation trace using Example 1 |
+| [[Policy Authoring Patterns and Pitfalls\|JACAL-Policy-Authoring-Patterns-and-Pitfalls]] | Attribute modeling, bag-versus-singleton semantics, `MustBePresent` behavior, function argument order, design patterns with links to examples, and secure defaults |
+| [[Requests and Responses\|JACAL-Requests-and-Responses]] | The JACAL Request and Response document structures with three fully traced request/response exchanges and an obligation response example |
+| [[Authoring Your First Policy\|JACAL-Authoring-Your-First-Policy]] | Step-by-step tutorial: choosing attributes, building a condition expression tree, verifying decisions, and a summary checklist for new policy authors |
 
 ---
 
@@ -48,16 +48,16 @@ pattern column indicates what is new in that example.
 
 | Example | Domain | New Patterns |
 |---------|--------|-------------|
-| [[JACAL-Example-1-Website-Content-Access\|Example 1 — Website Content Access]] | Web publishing | Multi-rule policy, `deny-unless-permit`, anonymous vs. authenticated access, `MustBePresent` design |
-| [[JACAL-Example-2-Admin-Console-Access\|Example 2 — Admin Console Access]] | Web application | Role check, account-status gate, multi-attribute `and` condition |
-| [[JACAL-Example-3-Self-Service-Profile-Edit\|Example 3 — Self-Service Profile Edit]] | Web application | Attribute-to-attribute comparison (`subject.user-id = resource.owner-id`) |
-| [[JACAL-Example-4-SaaS-Tenant-Isolation\|Example 4 — SaaS Tenant Isolation]] | Multi-tenant SaaS | Tenant boundary enforcement using attribute-to-attribute comparison |
-| [[JACAL-Example-5-API-Gateway-Scope-Authorization\|Example 5 — API Gateway Scope Authorization]] | API gateway | OAuth scope matching, `string-is-in` for multi-valued bags |
-| [[JACAL-Example-6-Finance-Expense-Approval\|Example 6 — Finance Expense Approval]] | Financial workflow | `integer-greater-than-or-equal`, numeric authorization model |
-| [[JACAL-Example-7-Healthcare-Chart-Access\|Example 7 — Healthcare Chart Access]] | Healthcare | Treatment-relationship enforcement via clinician-id comparison |
-| [[JACAL-Example-8-Break-Glass-Emergency-Override\|Example 8 — Break-Glass Emergency Override]] | Healthcare | Environment-category attributes, boolean conditions, `NoticeExpression` obligation with attribute assignment |
-| [[JACAL-Example-9-AI-Agent-Tool-Invocation\|Example 9 — AI Agent Tool Invocation]] | AI agent authorization | Dual integer gates (risk level + data classification), vendor approval status |
-| [[JACAL-Example-10-External-Endpoint-Anti-Spoof\|Example 10 — External Endpoint Anti-Spoof]] | AI agent security | `boolean-equal` for negated boolean checks, multi-signal anti-spoof validation |
+| [[Example 1 — Website Content Access\|JACAL-Example-1-Website-Content-Access]] | Web publishing | Multi-rule policy, `deny-unless-permit`, anonymous vs. authenticated access, `MustBePresent` design |
+| [[Example 2 — Admin Console Access\|JACAL-Example-2-Admin-Console-Access]] | Web application | Role check, account-status gate, multi-attribute `and` condition |
+| [[Example 3 — Self-Service Profile Edit\|JACAL-Example-3-Self-Service-Profile-Edit]] | Web application | Attribute-to-attribute comparison (`subject.user-id = resource.owner-id`) |
+| [[Example 4 — SaaS Tenant Isolation\|JACAL-Example-4-SaaS-Tenant-Isolation]] | Multi-tenant SaaS | Tenant boundary enforcement using attribute-to-attribute comparison |
+| [[Example 5 — API Gateway Scope Authorization\|JACAL-Example-5-API-Gateway-Scope-Authorization]] | API gateway | OAuth scope matching, `string-is-in` for multi-valued bags |
+| [[Example 6 — Finance Expense Approval\|JACAL-Example-6-Finance-Expense-Approval]] | Financial workflow | `integer-greater-than-or-equal`, numeric authorization model |
+| [[Example 7 — Healthcare Chart Access\|JACAL-Example-7-Healthcare-Chart-Access]] | Healthcare | Treatment-relationship enforcement via clinician-id comparison |
+| [[Example 8 — Break-Glass Emergency Override\|JACAL-Example-8-Break-Glass-Emergency-Override]] | Healthcare | Environment-category attributes, boolean conditions, `NoticeExpression` obligation with attribute assignment |
+| [[Example 9 — AI Agent Tool Invocation\|JACAL-Example-9-AI-Agent-Tool-Invocation]] | AI agent authorization | Dual integer gates (risk level + data classification), vendor approval status |
+| [[Example 10 — External Endpoint Anti-Spoof\|JACAL-Example-10-External-Endpoint-Anti-Spoof]] | AI agent security | `boolean-equal` for negated boolean checks, multi-signal anti-spoof validation |
 
 ---
 
@@ -65,10 +65,10 @@ pattern column indicates what is new in that example.
 
 | Chapter | Contents |
 |---------|----------|
-| [[JACAL-Short-ID-Expression\|Short ID Expression]] | The ACAL short identifier mechanism, the guide's shared identifier set (44 application-defined aliases), and all ten policies rendered in short ID form |
-| [[JACAL-Combining-Algorithms\|Combining Algorithms]] | All five standard ACAL combining algorithms with behavioral descriptions, a comparison table, security rationale for `deny-unless-permit`, and algorithm identifier URIs |
-| [[JACAL-Attribute-Sourcing\|Attribute Sourcing]] | The PEP→PIP→PDP attribute data flow, common attribute sources by category, `MustBePresent` design guidance, and a diagnostic checklist for unexpected Deny decisions |
-| [[JACAL-Common-Mistakes\|Common Mistakes]] | Seven documented authoring mistakes with wrong-versus-right JACAL examples: bag/singleton mismatch, reversed argument order, DataType mismatch, `MustBePresent: false`, wrong category URI, logic errors, and `string-is-in` argument order |
+| [[Short ID Expression\|JACAL-Short-ID-Expression]] | The ACAL short identifier mechanism, the guide's shared identifier set (44 application-defined aliases), and all ten policies rendered in short ID form |
+| [[Combining Algorithms\|JACAL-Combining-Algorithms]] | All five standard ACAL combining algorithms with behavioral descriptions, a comparison table, security rationale for `deny-unless-permit`, and algorithm identifier URIs |
+| [[Attribute Sourcing\|JACAL-Attribute-Sourcing]] | The PEP→PIP→PDP attribute data flow, common attribute sources by category, `MustBePresent` design guidance, and a diagnostic checklist for unexpected Deny decisions |
+| [[Common Mistakes\|JACAL-Common-Mistakes]] | Seven documented authoring mistakes with wrong-versus-right JACAL examples: bag/singleton mismatch, reversed argument order, DataType mismatch, `MustBePresent: false`, wrong category URI, logic errors, and `string-is-in` argument order |
 | [[JACAL-Glossary]] | Alphabetical definitions of all key terms used across the guide: Apply, AttributeDesignator, Bag, CombinerInput, DataType, Decision outcomes, MustBePresent, Notice, PDP/PEP/PIP, Policy, Request, Response, Rule, Short ID, Target, Value, and more |
 
 ---

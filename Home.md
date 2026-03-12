@@ -21,7 +21,7 @@ the YAML Profile (YACAL v1).
 
 ## Specification Documents
 
-### [[XACML-v4.0-WORKING-DRAFT|XACML v4.0 Working Draft]]
+### [[XACML v4.0 Working Draft|XACML-v4.0-WORKING-DRAFT]]
 
 The XACML v4.0 Working Draft is the XML representation profile of ACAL
 Core v1. It continues the well-established XACML policy language for
@@ -34,7 +34,7 @@ concrete XML syntax.
 
 ---
 
-### [[Proposal-for-UML-based-agnostic-Core-model-and-XML-JSON-schema-mapping-rules|Proposal: UML-based Agnostic Core Model and Schema Mapping Rules]]
+### [[Proposal: UML-based Agnostic Core Model and Schema Mapping Rules|Proposal-for-UML‐based-agnostic-Core-model-and-XML-JSON-schema-mapping-rules]]
 
 This proposal addresses a foundational question in the ACAL
 specification work: how to define the core authorization model in a
@@ -62,11 +62,11 @@ simple content-tier gating to AI agent tool authorization with
 multi-signal risk gates. The guide is organized into foundations,
 examples, and reference chapters.
 
-**[[JACAL-Home|Guide Home and Full Table of Contents]]**
+**[[Guide Home and Full Table of Contents|JACAL-Home]]**
 
 ### Foundations
 
-**[[JACAL-Introduction|Introduction]]** establishes the conceptual
+**[[Introduction|JACAL-Introduction]]** establishes the conceptual
 framework for the entire guide. It explains what ACAL is and how it
 relates to XACML 3.0, describes JACAL as the JSON serialization of the
 abstract ACAL model, and introduces the four standard attribute
@@ -78,8 +78,7 @@ secure default, and introduces the Short Identifier mechanism that
 allows URI aliases to be used in place of full URIs throughout a
 policy.
 
-**[[JACAL-Architecture-and-Evaluation-Flow|Architecture and Evaluation
-Flow]]** describes the runtime system that surrounds a JACAL policy.
+**[[Architecture and Evaluation Flow|JACAL-Architecture-and-Evaluation-Flow]]** describes the runtime system that surrounds a JACAL policy.
 It covers the three principal components — the Policy Enforcement Point
 (PEP), the Policy Decision Point (PDP), and the Policy Information
 Point (PIP) — and the data flow between them. The chapter walks through
@@ -89,8 +88,7 @@ decision, using the Example 1 policy as a concrete vehicle. It also
 covers combining algorithm selection, deployment architecture patterns,
 and observability considerations.
 
-**[[JACAL-Policy-Authoring-Patterns-and-Pitfalls|Policy Authoring
-Patterns and Pitfalls]]** covers the design decisions that determine
+**[[Policy Authoring Patterns and Pitfalls|JACAL-Policy-Authoring-Patterns-and-Pitfalls]]** covers the design decisions that determine
 whether a policy behaves correctly in production. The central topics
 are attribute modeling strategy, the bag-versus-singleton distinction
 (and why using `string-equal` on a multi-valued attribute produces a
@@ -101,7 +99,7 @@ Membership, Numeric Authorization, Risk Threshold, and Emergency
 Override with Obligation — with cross-references to the guide examples
 that demonstrate each one.
 
-**[[JACAL-Requests-and-Responses|Requests and Responses]]** documents
+**[[Requests and Responses|JACAL-Requests-and-Responses]]** documents
 the JACAL JSON structures that flow between the PEP and the PDP. It
 covers the `Request` document anatomy — `RequestEntity` arrays, the
 `Category` discriminator, `RequestAttribute` entries, `Value` arrays,
@@ -112,7 +110,7 @@ exchanges are shown, including a scenario with a missing attribute
 producing Indeterminate, and a break-glass Permit with an obligation
 payload.
 
-**[[JACAL-Authoring-Your-First-Policy|Authoring Your First Policy]]**
+**[[Authoring Your First Policy|JACAL-Authoring-Your-First-Policy]]**
 is a step-by-step tutorial for practitioners writing their first JACAL
 policy. Starting from a plain-English authorization question, it walks
 through mapping the question to attribute categories and identifiers,
