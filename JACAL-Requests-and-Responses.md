@@ -522,28 +522,28 @@ identifier set.
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
     "RequestEntity": [
       {
-        "Category": "{access-subject}",
+        "Category": "access-subject",
         "RequestAttribute": [
           {
-            "AttributeId": "{website-account-type}",
+            "AttributeId": "website-account-type",
             "Value": ["premium"]
           }
         ]
       },
       {
-        "Category": "{action}",
+        "Category": "action",
         "RequestAttribute": [
           {
-            "AttributeId": "{action-id}",
+            "AttributeId": "action-id",
             "Value": ["view"]
           }
         ]
       },
       {
-        "Category": "{resource}",
+        "Category": "resource",
         "RequestAttribute": [
           {
-            "AttributeId": "{website-content-tier}",
+            "AttributeId": "website-content-tier",
             "Value": ["premium"]
           }
         ]
