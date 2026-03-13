@@ -12,10 +12,10 @@ AI agents, integration services, and automation workflows frequently
 call external URLs. However, malicious endpoints can exploit weaknesses
 such as:
 
-• visually deceptive domain names\
-• mixed Unicode character sets\
-• homograph attacks\
-• domain normalization inconsistencies
+- visually deceptive domain names
+- mixed Unicode character sets
+- homograph attacks
+- domain normalization inconsistencies
 
 These techniques can trick both humans and automated systems into
 connecting to malicious services.
@@ -29,30 +29,29 @@ the caller but also on **security properties of the endpoint itself**.
 
 This example demonstrates several key ABAC patterns:
 
-• resource security validation attributes\
-• boolean policy conditions\
-• external service approval enforcement
+- resource security validation attributes
+- boolean policy conditions
+- external service approval enforcement
 
 The policy controls whether a subject may perform the action **connect**
 on a resource representing an external endpoint.
 
 Within core JACAL, the authorization logic is expressed using:
 
-• a top-level **Policy** element\
-• a **CombinerInput** wrapper containing a Rule\
-• a **Condition** constructed from **Apply**, **AttributeDesignator**,
-and **Value** expressions
+- a top-level **Policy** element
+- a **CombinerInput** wrapper containing a Rule
+- a **Condition** constructed from **Apply**, **AttributeDesignator** and **Value** expressions
 
 The ACAL schema requires:
 
-• `PolicyId`\
-• `Version`\
-• `CombiningAlgId`
+- `PolicyId`
+- `Version`
+- `CombiningAlgId`
 
 for `PolicyType`, and requires:
 
-• `Id`\
-• `Effect`
+- `Id`
+- `Effect`
 
 for `RuleType`.
 
@@ -67,26 +66,22 @@ integration layer (PEP) constructs an authorization request containing
 subject identity, vendor approval status, and endpoint validation
 attributes before each external connection decision.
 
-See [[JACAL-Architecture-and-Evaluation-Flow]] for the PEP/PDP/PIP interaction
-model and [[JACAL-Attribute-Sourcing]] for guidance on populating request
-attributes at runtime.
+See [[JACAL-Architecture-and-Evaluation-Flow]] for the PEP/PDP/PIP interaction model and [[JACAL-Attribute-Sourcing]] for guidance on populating request attributes at runtime.
+
 ------------------------------------------------------------------------
 
 # 3. Authorization Model
 
-This example uses attributes from three categories: **Subject**,
-**Action**, and **Resource**.
+This example uses attributes from three categories: **Subject**, **Action**, and **Resource**.
 
 ------------------------------------------------------------------------
 
 ## Subject
 
-  ---------------------------------------------------------------------------------------------------
-  Attribute                                          Datatype             Description
-  -------------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:external-endpoint:subject:role   string               Role of the calling system
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:external-endpoint:subject:role | string | Role of the calling system |
 
-  ---------------------------------------------------------------------------------------------------
 
 Expected value in this example:
 
@@ -96,34 +91,22 @@ Expected value in this example:
 
 ## Action
 
-  Attribute                                      Datatype   Expected Value
-  ---------------------------------------------- ---------- ----------------
-  urn:oasis:names:tc:acal:1.0:action:action-id   string     connect
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:oasis:names:tc:acal:1.0:action:action-id | string | connect |
 
 ------------------------------------------------------------------------
 
 ## Resource
 
-  -----------------------------------------------------------------------------------------------------------------------
-  Attribute                                                              Datatype             Description
-  ---------------------------------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:external-endpoint:resource:type                      string               Identifies the resource as
-                                                                                              an external endpoint
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:external-endpoint:resource:type | string | Identifies the resource as an external endpoint |
+| urn:example:jacal:external-endpoint:resource:vendor-approval-status | string | Indicates whether the service vendor is approved |
+| urn:example:jacal:external-endpoint:resource:character-set-profile | string | Character set classification of the domain |
+| urn:example:jacal:external-endpoint:resource:mixed-script-detected | boolean | Indicates whether mixed scripts were detected |
+| urn:example:jacal:external-endpoint:resource:normalized-domain-match | boolean | Indicates whether normalized domain validation succeeded |
 
-  urn:example:jacal:external-endpoint:resource:vendor-approval-status    string               Indicates whether the
-                                                                                              service vendor is approved
-
-  urn:example:jacal:external-endpoint:resource:character-set-profile     string               Character set
-                                                                                              classification of the
-                                                                                              domain
-
-  urn:example:jacal:external-endpoint:resource:mixed-script-detected     boolean              Indicates whether mixed
-                                                                                              scripts were detected
-
-  urn:example:jacal:external-endpoint:resource:normalized-domain-match   boolean              Indicates whether
-                                                                                              normalized domain
-                                                                                              validation succeeded
-  -----------------------------------------------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
 
@@ -132,19 +115,19 @@ Expected value in this example:
 The policy permits connection **only when all of the following
 conditions are true**:
 
-• the action is **connect**\
-• the resource type is **external-endpoint**\
-• the subject role is **ai-agent**\
-• the resource vendor approval status is **approved**\
-• the resource character-set profile is **ascii-only**\
-• mixed-script detection is **false**\
-• normalized-domain matching is **true**
+- the action is **connect**
+- the resource type is **external-endpoint**
+- the subject role is **ai-agent**
+- the resource vendor approval status is **approved**
+- the resource character-set profile is **ascii-only**
+- mixed-script detection is **false**
+- normalized-domain matching is **true**
 
 These conditions collectively ensure that:
 
-• the endpoint belongs to an approved vendor\
-• the domain does not use deceptive Unicode characters\
-• the domain passes canonicalization validation
+- the endpoint belongs to an approved vendor
+- the domain does not use deceptive Unicode characters
+- the domain passes canonicalization validation
 
 Any request failing these conditions does not match the permit rule and
 results in **Deny**.
@@ -313,11 +296,10 @@ This policy remains fully compliant with **core JACAL**.
 
 It uses:
 
-• the root `Policy` wrapper\
-• required `PolicyType` properties\
-• a `CombinerInput` wrapper containing the rule\
-• authorization logic expressed through `Apply`, `AttributeDesignator`,
-and `Value`
+- the root `Policy` wrapper
+- required `PolicyType` properties
+- a `CombinerInput` wrapper containing the rule
+- authorization logic expressed through `Apply`, `AttributeDesignator` and `Value`
 
 No profile extensions or short identifiers are required.
 
@@ -327,13 +309,13 @@ No profile extensions or short identifiers are required.
 
 ## Permit Case
 
-• subject role = ai-agent\
-• action id = connect\
-• resource type = external-endpoint\
-• resource vendor-approval-status = approved\
-• resource character-set-profile = ascii-only\
-• resource mixed-script-detected = false\
-• resource normalized-domain-match = true
+- subject role = ai-agent
+- action id = connect
+- resource type = external-endpoint
+- resource vendor-approval-status = approved
+- resource character-set-profile = ascii-only
+- resource mixed-script-detected = false
+- resource normalized-domain-match = true
 
 Result:
 
@@ -345,13 +327,13 @@ All validation predicates evaluate true, allowing the connection.
 
 ## Deny Case --- Mixed Script Attack
 
-• subject role = ai-agent\
-• action id = connect\
-• resource type = external-endpoint\
-• resource vendor-approval-status = approved\
-• resource character-set-profile = ascii-only\
-• resource mixed-script-detected = true\
-• resource normalized-domain-match = true
+- subject role = ai-agent
+- action id = connect
+- resource type = external-endpoint
+- resource vendor-approval-status = approved
+- resource character-set-profile = ascii-only
+- resource mixed-script-detected = true
+- resource normalized-domain-match = true
 
 Result:
 
@@ -364,13 +346,13 @@ matching.
 
 ## Deny Case --- Unicode Character Set
 
-• subject role = ai-agent\
-• action id = connect\
-• resource type = external-endpoint\
-• resource vendor-approval-status = approved\
-• resource character-set-profile = unicode-mixed\
-• resource mixed-script-detected = false\
-• resource normalized-domain-match = true
+- subject role = ai-agent
+- action id = connect
+- resource type = external-endpoint
+- resource vendor-approval-status = approved
+- resource character-set-profile = unicode-mixed
+- resource mixed-script-detected = false
+- resource normalized-domain-match = true
 
 Result:
 
@@ -382,8 +364,8 @@ The character-set profile comparison fails.
 
 ## Deny Case --- Missing Normalization Attribute
 
-• resource normalized-domain-match attribute absent\
-• other attributes present and otherwise matching
+- resource normalized-domain-match attribute absent
+- other attributes present and otherwise matching
 
 Result:
 
@@ -406,9 +388,9 @@ itself**.
 
 Instead, specialized services perform:
 
-• domain normalization\
-• script analysis\
-• vendor approval verification
+- domain normalization
+- script analysis
+- vendor approval verification
 
 The policy simply evaluates the **results of those checks**.
 
@@ -421,9 +403,9 @@ validation logic to evolve independently.
 
 Domain spoofing attacks frequently rely on:
 
-• Unicode homograph attacks\
-• mixed-script domain names\
-• visually deceptive characters
+- Unicode homograph attacks
+- mixed-script domain names
+- visually deceptive characters
 
 Representing the results of these checks as resource attributes allows
 the policy to enforce consistent validation requirements.
@@ -450,10 +432,10 @@ This example demonstrates how ACAL can protect automated systems from
 
 Key concepts illustrated include:
 
-• resource validation attributes\
-• external vendor approval enforcement\
-• Unicode spoof protection\
-• safe evaluation under `deny-unless-permit`
+- resource validation attributes
+- external vendor approval enforcement
+- Unicode spoof protection
+- safe evaluation under `deny-unless-permit`
 
 By combining external validation services with attribute-based policy
 evaluation, systems can safely govern AI and automation interactions

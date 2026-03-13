@@ -78,12 +78,10 @@ The policy uses three attribute categories: **Subject**, **Action**, and
 
 ## Subject
 
-  ---------------------------------------------------------------------------------------------------
-  Attribute                                        Datatype            Expected Value
-  ------------------------------------------------ ------------------- ------------------------------
-  urn:example:jacal:website:subject:account-type   string              basic, premium, admin
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:example:jacal:website:subject:account-type | string | basic, premium, admin |
 
-  ---------------------------------------------------------------------------------------------------
 
 This attribute represents the classification of the user account
 attempting to view content.
@@ -92,9 +90,9 @@ attempting to view content.
 
 ## Action
 
-  Attribute                                      Datatype   Expected Value
-  ---------------------------------------------- ---------- ----------------
-  urn:oasis:names:tc:acal:1.0:action:action-id   string     view
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:oasis:names:tc:acal:1.0:action:action-id | string | view |
 
 This attribute represents the operation requested by the subject.
 
@@ -102,10 +100,10 @@ This attribute represents the operation requested by the subject.
 
 ## Resource
 
-  Attribute                                       Datatype   Expected Value
-  ----------------------------------------------- ---------- ----------------
-  urn:example:jacal:website:resource:type         string     content
-  urn:example:jacal:website:resource:visibility   string     public
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:example:jacal:website:resource:type | string | content |
+| urn:example:jacal:website:resource:visibility | string | public |
 
 These attributes represent metadata associated with the content object.
 
@@ -116,10 +114,10 @@ These attributes represent metadata associated with the content object.
 The policy permits viewing content **only when all of the following are
 true**:
 
-• the action is **view**\
-• the resource type is **content**\
-• the resource visibility classification is **public**\
-• the subject account type is one of the recognized account tiers
+- the action is **view**
+- the resource type is **content**
+- the resource visibility classification is **public**
+- the subject account type is one of the recognized account tiers
 
 Any request that does not satisfy these conditions will not match the
 permit rule.
@@ -375,10 +373,10 @@ No short identifiers or profile‑specific extensions are used.
 
 ## Permit Case
 
-• subject account-type = basic\
-• action id = view\
-• resource type = content\
-• resource visibility = public
+- subject account-type = basic
+- action id = view
+- resource type = content
+- resource visibility = public
 
 Result:
 
@@ -392,10 +390,10 @@ yields **Permit**.
 
 ## Deny Case --- Visibility Mismatch
 
-• subject account-type = basic\
-• action id = view\
-• resource type = content\
-• resource visibility = private
+- subject account-type = basic
+- action id = view
+- resource type = content
+- resource visibility = private
 
 Result:
 
@@ -408,10 +406,10 @@ Under `deny-unless-permit`, the final decision is **Deny**.
 
 ## Deny Case --- Incorrect Action
 
-• subject account-type = basic\
-• action id = edit\
-• resource type = content\
-• resource visibility = public
+- subject account-type = basic
+- action id = edit
+- resource type = content
+- resource visibility = public
 
 Result:
 
@@ -423,8 +421,8 @@ The action comparison fails, preventing the rule from matching.
 
 ## Deny Case --- Missing Attribute
 
-• subject account-type attribute absent\
-• other attributes present and otherwise matching
+- subject account-type attribute absent
+- other attributes present and otherwise matching
 
 Result:
 
@@ -492,10 +490,10 @@ expressing authorization logic directly in rule conditions for clarity.
 This example introduces several foundational ACAL authorization
 concepts:
 
-• attribute-based authorization decisions\
-• subject/resource classification comparison\
-• rule evaluation under `deny-unless-permit`\
-• handling of missing attributes through `MustBePresent`
+- attribute-based authorization decisions
+- subject/resource classification comparison
+- rule evaluation under `deny-unless-permit`
+- handling of missing attributes through `MustBePresent`
 
 Although simple, this pattern forms the basis for many real-world
 authorization systems where access depends on the classification of both

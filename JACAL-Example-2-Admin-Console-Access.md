@@ -9,10 +9,10 @@ access to administrative functionality**.
 
 Most production systems include administrative interfaces used to:
 
-• manage users\
-• configure system behavior\
-• review operational logs\
-• perform maintenance operations
+- manage users
+- configure system behavior
+- review operational logs
+- perform maintenance operations
 
 Because these capabilities can affect the entire system, they must be
 accessible **only to authorized administrative users**.
@@ -32,21 +32,21 @@ console page**.
 
 Within core JACAL, this logic is expressed using:
 
-• a top-level **Policy** element\
-• a **CombinerInput** wrapper containing a Rule\
-• a **Condition** built from **Apply**, **AttributeDesignator**, and
+- a top-level **Policy** element
+- a **CombinerInput** wrapper containing a Rule
+- a **Condition** built from **Apply**, **AttributeDesignator**, and
 **Value** expressions
 
 The ACAL schema requires:
 
-• `PolicyId`\
-• `Version`\
-• `CombiningAlgId`
+- `PolicyId`
+- `Version`
+- `CombiningAlgId`
 
 for `PolicyType`, and requires:
 
-• `Id`\
-• `Effect`
+- `Id`
+- `Effect`
 
 for `RuleType`.
 
@@ -80,9 +80,9 @@ and **Resource**.
 
 ## Subject
 
-  Attribute                                Datatype   Expected Value
-  ---------------------------------------- ---------- ----------------
-  urn:example:jacal:website:subject:role   string     admin
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:example:jacal:website:subject:role | string | admin |
 
 The role attribute represents the user's authorization classification.
 
@@ -90,12 +90,10 @@ The role attribute represents the user's authorization classification.
 
 ## Action
 
-  -------------------------------------------------------------------------------------------------
-  Attribute                                      Datatype            Expected Value
-  ---------------------------------------------- ------------------- ------------------------------
-  urn:oasis:names:tc:acal:1.0:action:action-id   string              access-admin-page
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:oasis:names:tc:acal:1.0:action:action-id | string | access-admin-page |
 
-  -------------------------------------------------------------------------------------------------
 
 This attribute identifies the administrative operation requested.
 
@@ -103,9 +101,9 @@ This attribute identifies the administrative operation requested.
 
 ## Resource
 
-  Attribute                                 Datatype   Expected Value
-  ----------------------------------------- ---------- ----------------
-  urn:example:jacal:website:resource:type   string     admin-page
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:example:jacal:website:resource:type | string | admin-page |
 
 This attribute identifies the resource as part of the administrative
 interface.
@@ -117,9 +115,9 @@ interface.
 The policy permits administrative console access **only when all of the
 following are true**:
 
-• the action is **access-admin-page**\
-• the resource type is **admin-page**\
-• the subject role is **admin**
+- the action is **access-admin-page**
+- the resource type is **admin-page**
+- the subject role is **admin**
 
 Any request that does not satisfy these conditions fails to match the
 permit rule.
@@ -255,10 +253,10 @@ This policy remains fully compliant with **core JACAL**.
 
 It includes:
 
-• the required `Policy` wrapper\
-• required `PolicyType` properties\
-• a `CombinerInput` containing the rule\
-• rule logic expressed through `Apply`, `AttributeDesignator`, and
+- the required `Policy` wrapper
+- required `PolicyType` properties
+- a `CombinerInput` containing the rule
+- rule logic expressed through `Apply`, `AttributeDesignator`, and
 `Value` expressions
 
 No short identifiers or profile extensions are used.
@@ -269,9 +267,9 @@ No short identifiers or profile extensions are used.
 
 ## Permit Case
 
-• subject role = admin\
-• action id = access-admin-page\
-• resource type = admin-page
+- subject role = admin
+- action id = access-admin-page
+- resource type = admin-page
 
 Result:
 
@@ -284,9 +282,9 @@ All predicates evaluate true, so the permit rule matches. Under
 
 ## Deny Case --- Role Mismatch
 
-• subject role = user\
-• action id = access-admin-page\
-• resource type = admin-page
+- subject role = user
+- action id = access-admin-page
+- resource type = admin-page
 
 Result:
 
@@ -298,9 +296,9 @@ The role comparison fails, preventing the rule from matching.
 
 ## Deny Case --- Incorrect Resource
 
-• subject role = admin\
-• action id = access-admin-page\
-• resource type = user-profile-page
+- subject role = admin
+- action id = access-admin-page
+- resource type = user-profile-page
 
 Result:
 
@@ -312,8 +310,8 @@ The resource type comparison fails, preventing the rule from matching.
 
 ## Deny Case --- Missing Role Attribute
 
-• subject role attribute absent\
-• other attributes present and otherwise matching
+- subject role attribute absent
+- other attributes present and otherwise matching
 
 Result:
 
@@ -335,9 +333,9 @@ Although this example resembles a traditional RBAC rule, it is
 implemented using **attribute-based evaluation**. This means the policy
 can later evolve to incorporate additional attributes such as:
 
-• time-of-day restrictions\
-• device trust level\
-• location constraints
+- time-of-day restrictions
+- device trust level
+- location constraints
 
 without changing the authorization architecture.
 
@@ -377,10 +375,10 @@ This example demonstrates a fundamental authorization pattern:
 
 Key concepts illustrated include:
 
-• attribute-based representation of role checks\
-• rule evaluation under `deny-unless-permit`\
-• explicit modeling of administrative resources\
-• safe handling of missing attributes using `MustBePresent`
+- attribute-based representation of role checks
+- rule evaluation under `deny-unless-permit`
+- explicit modeling of administrative resources
+- safe handling of missing attributes using `MustBePresent`
 
 This pattern forms the basis for protecting high-privilege functionality
 across many types of systems.

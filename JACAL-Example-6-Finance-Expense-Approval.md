@@ -7,8 +7,8 @@
 This example models an expense-approval workflow in which a manager may
 approve an expense request only when:
 
-• the request belongs to the manager's department\
-• the requested amount does not exceed the manager's approval limit
+- the request belongs to the manager's department
+- the requested amount does not exceed the manager's approval limit
 
 The policy controls whether a subject may perform the action **approve**
 on a resource representing an **expense request**.
@@ -16,39 +16,39 @@ on a resource representing an **expense request**.
 This is a strong ABAC example because the authorization decision depends
 on **multiple real business attributes**, including:
 
-• an organizational relationship between the subject and the resource\
-• a numeric comparison between two attributes
+- an organizational relationship between the subject and the resource
+- a numeric comparison between two attributes
 
 The policy therefore demonstrates two key authorization patterns:
 
-• **attribute equality comparison** (department matching)\
-• **numeric comparison** (approval limit vs requested amount)
+- **attribute equality comparison** (department matching)
+- **numeric comparison** (approval limit vs requested amount)
 
 These patterns appear frequently in enterprise authorization systems
 including:
 
-• financial approval workflows\
-• procurement systems\
-• contract approval processes\
-• budget authorization controls
+- financial approval workflows
+- procurement systems
+- contract approval processes
+- budget authorization controls
 
 Within core JACAL, this authorization logic is expressed using:
 
-• a top-level **Policy** element\
-• a **CombinerInput** wrapper containing a Rule\
-• a **Condition** built from **Apply**, **AttributeDesignator**, and
+- a top-level **Policy** element
+- a **CombinerInput** wrapper containing a Rule
+- a **Condition** built from **Apply**, **AttributeDesignator**, and
 **Value** expressions
 
 The ACAL schema requires the following properties for `PolicyType`:
 
-• `PolicyId`\
-• `Version`\
-• `CombiningAlgId`
+- `PolicyId`
+- `Version`
+- `CombiningAlgId`
 
 and requires the following properties for `RuleType`:
 
-• `Id`\
-• `Effect`
+- `Id`
+- `Effect`
 
 The `Target` element is optional and is not used in this example. All
 authorization logic is expressed directly within the rule condition.
@@ -80,16 +80,12 @@ This example uses attributes from three categories: **Subject**,
 
 ## Subject
 
-  -----------------------------------------------------------------------------------------------------
-  Attribute                                          Datatype            Expected Value
-  -------------------------------------------------- ------------------- ------------------------------
-  urn:example:jacal:finance:subject:role             string              manager
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:example:jacal:finance:subject:role | string | manager |
+| urn:example:jacal:finance:subject:department | string | sales, engineering, finance |
+| urn:example:jacal:finance:subject:approval-limit | integer | maximum expense amount the manager may approve |
 
-  urn:example:jacal:finance:subject:department       string              sales, engineering, finance
-
-  urn:example:jacal:finance:subject:approval-limit   integer             maximum expense amount the
-                                                                         manager may approve
-  -----------------------------------------------------------------------------------------------------
 
 These attributes describe the **authorization authority of the
 manager**.
@@ -98,9 +94,9 @@ manager**.
 
 ## Action
 
-  Attribute                                      Datatype   Expected Value
-  ---------------------------------------------- ---------- ----------------
-  urn:oasis:names:tc:acal:1.0:action:action-id   string     approve
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:oasis:names:tc:acal:1.0:action:action-id | string | approve |
 
 This attribute represents approval of an expense request.
 
@@ -108,18 +104,12 @@ This attribute represents approval of an expense request.
 
 ## Resource
 
-  ------------------------------------------------------------------------------------------------
-  Attribute                                       Datatype             Description
-  ----------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:finance:resource:type         string               Identifies the resource as
-                                                                       an expense request
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:finance:resource:type | string | Identifies the resource as an expense request |
+| urn:example:jacal:finance:resource:department | string | Department responsible for the expense |
+| urn:example:jacal:finance:resource:amount | integer | Monetary amount of the expense |
 
-  urn:example:jacal:finance:resource:department   string               Department responsible for
-                                                                       the expense
-
-  urn:example:jacal:finance:resource:amount       integer              Monetary amount of the
-                                                                       expense
-  ------------------------------------------------------------------------------------------------
 
 These attributes describe the **expense request being evaluated**.
 
@@ -130,12 +120,11 @@ These attributes describe the **expense request being evaluated**.
 The policy permits approval **only when all of the following conditions
 are true**:
 
-• the action is **approve**\
-• the resource type is **expense-request**\
-• the subject role is **manager**\
-• the subject department equals the resource department\
-• the subject approval limit is **greater than or equal to** the
-resource amount
+- the action is **approve**
+- the resource type is **expense-request**
+- the subject role is **manager**
+- the subject department equals the resource department
+- the subject approval limit is **greater than or equal to** the resource amount
 
 In other words:
 
@@ -282,11 +271,10 @@ This policy remains entirely within **core JACAL**.
 
 It uses:
 
-• the schema-defined root `Policy` wrapper\
-• required `PolicyType` properties\
-• a `CombinerInput` wrapper containing a Rule\
-• a rule `Condition` expressed through `Apply`, `AttributeDesignator`,
-and `Value` expressions
+- the schema-defined root `Policy` wrapper
+- required `PolicyType` properties
+- a `CombinerInput` wrapper containing a Rule
+- a rule `Condition` expressed through `Apply`, `AttributeDesignator` and `Value` expressions
 
 No short identifiers or profile-specific extensions are used.
 
@@ -296,13 +284,13 @@ No short identifiers or profile-specific extensions are used.
 
 ## Permit Case
 
-• subject role = manager\
-• subject department = sales\
-• subject approval-limit = 5000\
-• action id = approve\
-• resource type = expense-request\
-• resource department = sales\
-• resource amount = 3200
+- subject role = manager
+- subject department = sales
+- subject approval-limit = 5000
+- action id = approve
+- resource type = expense-request
+- resource department = sales
+- resource amount = 3200
 
 Result:
 
@@ -319,13 +307,13 @@ Under `deny-unless-permit`, the final result is **Permit**.
 
 ## Deny Case --- Amount Exceeds Limit
 
-• subject role = manager\
-• subject department = sales\
-• subject approval-limit = 5000\
-• action id = approve\
-• resource type = expense-request\
-• resource department = sales\
-• resource amount = 6200
+- subject role = manager
+- subject department = sales
+- subject approval-limit = 5000
+- action id = approve
+- resource type = expense-request
+- resource department = sales
+- resource amount = 6200
 
 Result:
 
@@ -338,13 +326,13 @@ approval authority.
 
 ## Deny Case --- Department Mismatch
 
-• subject role = manager\
-• subject department = sales\
-• subject approval-limit = 5000\
-• action id = approve\
-• resource type = expense-request\
-• resource department = engineering\
-• resource amount = 3200
+- subject role = manager
+- subject department = sales
+- subject approval-limit = 5000
+- action id = approve
+- resource type = expense-request
+- resource department = engineering
+- resource amount = 3200
 
 Result:
 
@@ -356,8 +344,8 @@ The department equality comparison fails, so the rule does not match.
 
 ## Deny Case --- Missing Approval Limit
 
-• subject approval-limit attribute absent\
-• other attributes present and otherwise matching
+- subject approval-limit attribute absent
+- other attributes present and otherwise matching
 
 Result:
 
@@ -401,8 +389,8 @@ floating-point precision errors.
 If fractional currency values were required, the policy could instead
 use:
 
-• `double` datatype\
-• `double-greater-than-or-equal` function
+- `double` datatype
+- `double-greater-than-or-equal` function
 
 ------------------------------------------------------------------------
 
@@ -435,16 +423,16 @@ require bag-aware comparison functions.
 
 This example demonstrates a powerful ABAC pattern combining:
 
-• attribute equality comparison\
-• numeric authorization thresholds\
-• organizational constraints
+- attribute equality comparison
+- numeric authorization thresholds
+- organizational constraints
 
 Key concepts illustrated include:
 
-• department matching between subject and resource\
-• approval limits represented as numeric attributes\
-• numeric comparison using `integer-greater-than-or-equal`\
-• safe evaluation under `deny-unless-permit`
+- department matching between subject and resource
+- approval limits represented as numeric attributes
+- numeric comparison using `integer-greater-than-or-equal`
+- safe evaluation under `deny-unless-permit`
 
 These patterns are widely used in enterprise systems where authorization
 decisions depend on both **organizational relationships** and

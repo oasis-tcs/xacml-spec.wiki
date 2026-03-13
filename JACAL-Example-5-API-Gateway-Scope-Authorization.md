@@ -15,10 +15,10 @@ set of scopes** that represent the permissions granted to the caller.
 
 Typical examples include:
 
-• read:profile\
-• write:profile\
-• read:orders\
-• write:orders
+- read:profile
+- write:profile
+- read:orders
+- write:orders
 
 Each API endpoint may require a specific scope in order to be accessed.
 
@@ -39,21 +39,20 @@ evaluate whether a specific element is contained within a set of values.
 
 Within core JACAL, this logic is expressed using:
 
-• a top-level **Policy** element\
-• a **CombinerInput** wrapper containing a Rule\
-• a **Condition** constructed from **Apply**, **AttributeDesignator**,
-and **Value** expressions
+- a top-level **Policy** element
+- a **CombinerInput** wrapper containing a Rule
+- a **Condition** constructed from **Apply**, **AttributeDesignator** and **Value** expressions
 
 The ACAL schema requires:
 
-• `PolicyId`\
-• `Version`\
-• `CombiningAlgId`
+- `PolicyId`
+- `Version`
+- `CombiningAlgId`
 
 for `PolicyType`, and requires:
 
-• `Id`\
-• `Effect`
+- `Id`
+- `Effect`
 
 for `RuleType`.
 
@@ -75,10 +74,8 @@ attributes at runtime.
 All attributes referenced in this policy use `MustBePresent: true`. The
 key modeling decision in this example is that:
 
-• the subject attribute **granted-scope** contains the scopes present in
-the token\
-• the resource attribute **required-scope** identifies the permission
-required for the endpoint
+- the subject attribute **granted-scope** contains the scopes present in the token\
+- the resource attribute **required-scope** identifies the permission required for the endpoint
 ------------------------------------------------------------------------
 
 # 3. Authorization Model
@@ -90,13 +87,10 @@ This example uses attributes from three categories: **Subject**,
 
 ## Subject
 
-  ----------------------------------------------------------------------------------------------
-  Attribute                                     Datatype             Description
-  --------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:api:subject:granted-scope   string (bag)         Scopes granted to the
-                                                                     caller
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:api:subject:granted-scope | string (bag) | Scopes granted to the caller |
 
-  ----------------------------------------------------------------------------------------------
 
 The `granted-scope` attribute is typically **multi-valued**,
 representing all permissions included in the authentication token.
@@ -109,9 +103,9 @@ Example:
 
 ## Action
 
-  Attribute                                      Datatype   Expected Value
-  ---------------------------------------------- ---------- ----------------
-  urn:oasis:names:tc:acal:1.0:action:action-id   string     invoke-api
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:oasis:names:tc:acal:1.0:action:action-id | string | invoke-api |
 
 This attribute represents the invocation of an API endpoint.
 
@@ -119,15 +113,11 @@ This attribute represents the invocation of an API endpoint.
 
 ## Resource
 
-  ------------------------------------------------------------------------------------------------
-  Attribute                                       Datatype             Description
-  ----------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:api:resource:type             string               Identifies the resource as
-                                                                       an API endpoint
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:api:resource:type | string | Identifies the resource as an API endpoint |
+| urn:example:jacal:api:resource:required-scope | string | Scope required to invoke the endpoint |
 
-  urn:example:jacal:api:resource:required-scope   string               Scope required to invoke
-                                                                       the endpoint
-  ------------------------------------------------------------------------------------------------
 
 Example value:
 
@@ -140,10 +130,9 @@ Example value:
 The policy permits the API request **only when all of the following
 conditions are true**:
 
-• the action is **invoke-api**\
-• the resource type is **api-endpoint**\
-• the required scope for the endpoint is **present within the subject's
-granted scopes**
+- the action is **invoke-api**
+- the resource type is **api-endpoint**
+- the required scope for the endpoint is **present within the subject's granted scopes**
 
 In other words:
 
@@ -247,11 +236,10 @@ any request that fails the permit rule results in **Deny**.
 
 The policy remains fully within **core JACAL** and uses:
 
-• the root `Policy` wrapper\
-• required `PolicyType` properties\
-• a `CombinerInput` wrapper containing the rule\
-• a rule `Condition` expressed through `Apply`, `AttributeDesignator`,
-and `Value`
+- the root `Policy` wrapper
+- required `PolicyType` properties
+- a `CombinerInput` wrapper containing the rule
+- a rule `Condition` expressed through `Apply`, `AttributeDesignator` and `Value`
 
 No extensions or profiles are required.
 
@@ -261,10 +249,10 @@ No extensions or profiles are required.
 
 ## Permit Case
 
-• subject granted-scope = \["read:profile", "write:orders"\]\
-• action id = invoke-api\
-• resource type = api-endpoint\
-• resource required-scope = read:profile
+- subject granted-scope = \["read:profile", "write:orders"\]
+- action id = invoke-api
+- resource type = api-endpoint
+- resource required-scope = read:profile
 
 Result:
 
@@ -279,10 +267,10 @@ Under `deny-unless-permit`, the final result is **Permit**.
 
 ## Deny Case --- Missing Required Scope
 
-• subject granted-scope = \["write:orders"\]\
-• action id = invoke-api\
-• resource type = api-endpoint\
-• resource required-scope = read:profile
+- subject granted-scope = \["write:orders"\]
+- action id = invoke-api
+- resource type = api-endpoint
+- resource required-scope = read:profile
 
 Result:
 
@@ -295,10 +283,10 @@ condition evaluates false and the permit rule does not match.
 
 ## Deny Case --- Incorrect Resource Type
 
-• subject granted-scope = \["read:profile"\]\
-• action id = invoke-api\
-• resource type = api-admin-endpoint\
-• resource required-scope = read:profile
+- subject granted-scope = \["read:profile"\]
+- action id = invoke-api
+- resource type = api-admin-endpoint
+- resource required-scope = read:profile
 
 Result:
 
@@ -310,8 +298,8 @@ The resource type comparison fails, preventing the rule from matching.
 
 ## Deny Case --- Missing Scope Attribute
 
-• subject granted-scope attribute absent\
-• other attributes present and otherwise matching
+- subject granted-scope attribute absent
+- other attributes present and otherwise matching
 
 Result:
 
@@ -393,10 +381,10 @@ ACAL policy construction:
 
 Key concepts demonstrated include:
 
-• scope-based authorization\
-• bag-aware comparison using `string-is-in`\
-• separation of subject permissions and resource requirements\
-• safe evaluation under `deny-unless-permit`
+- scope-based authorization
+- bag-aware comparison using `string-is-in`
+- separation of subject permissions and resource requirements
+- safe evaluation under `deny-unless-permit`
 
 This pattern is widely used in modern API gateways and service
 architectures to enforce permission-based access to endpoints.

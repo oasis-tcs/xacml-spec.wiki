@@ -14,10 +14,10 @@ access data belonging to another tenant**.
 
 Typical systems where this applies include:
 
-• SaaS business applications\
-• CRM platforms\
-• enterprise collaboration systems\
-• multi‑tenant analytics systems
+- SaaS business applications
+- CRM platforms
+- enterprise collaboration systems
+- multi‑tenant analytics systems
 
 This example demonstrates a core ABAC authorization pattern:
 
@@ -37,21 +37,20 @@ dataset.
 
 Within core JACAL, the authorization logic is expressed using:
 
-• a top‑level **Policy** element\
-• a **CombinerInput** wrapper containing a Rule\
-• a **Condition** constructed from **Apply**, **AttributeDesignator**,
-and **Value** expressions
+- a top‑level **Policy** element
+- a **CombinerInput** wrapper containing a Rule
+- a **Condition** constructed from **Apply**, **AttributeDesignator** and **Value** expressions
 
 The ACAL schema requires:
 
-• `PolicyId`\
-• `Version`\
-• `CombiningAlgId`
+- `PolicyId`
+- `Version`
+- `CombiningAlgId`
 
 for `PolicyType`, and requires:
 
-• `Id`\
-• `Effect`
+- `Id`
+- `Effect`
 
 for `RuleType`.
 
@@ -86,13 +85,10 @@ This example uses attributes from three categories: **Subject**,
 
 ## Subject
 
-  -------------------------------------------------------------------------------------------
-  Attribute                                  Datatype             Description
-  ------------------------------------------ -------------------- ---------------------------
-  urn:example:jacal:saas:subject:tenant-id   string               Identifier for the tenant
-                                                                  to which the user belongs
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:saas:subject:tenant-id | string | Identifier for the tenant to which the user belongs |
 
-  -------------------------------------------------------------------------------------------
 
 This attribute identifies the tenant context of the authenticated user.
 
@@ -100,12 +96,10 @@ This attribute identifies the tenant context of the authenticated user.
 
 ## Action
 
-  -------------------------------------------------------------------------------------------------
-  Attribute                                      Datatype            Expected Value
-  ---------------------------------------------- ------------------- ------------------------------
-  urn:oasis:names:tc:acal:1.0:action:action-id   string              access-tenant-resource
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:oasis:names:tc:acal:1.0:action:action-id | string | access-tenant-resource |
 
-  -------------------------------------------------------------------------------------------------
 
 This attribute represents a request to access a tenant‑scoped resource.
 
@@ -113,15 +107,11 @@ This attribute represents a request to access a tenant‑scoped resource.
 
 ## Resource
 
-  --------------------------------------------------------------------------------------------
-  Attribute                                   Datatype             Description
-  ------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:saas:resource:type        string               Identifies the resource as
-                                                                   tenant‑scoped
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:saas:resource:type | string | Identifies the resource as tenant‑scoped |
+| urn:example:jacal:saas:resource:tenant-id | string | Identifier of the tenant that owns the resource |
 
-  urn:example:jacal:saas:resource:tenant-id   string               Identifier of the tenant
-                                                                   that owns the resource
-  --------------------------------------------------------------------------------------------
 
 The `resource:tenant-id` attribute determines which tenant owns the
 resource.
@@ -133,10 +123,9 @@ resource.
 The policy permits access **only when all of the following conditions
 are true**:
 
-• the action is **access-tenant-resource**\
-• the resource type is **tenant-resource**\
-• the **subject tenant identifier matches the resource tenant
-identifier**
+- the action is **access-tenant-resource**
+- the resource type is **tenant-resource**
+- the **subject tenant identifier matches the resource tenant identifier**
 
 In other words:
 
@@ -243,11 +232,10 @@ tenant.
 
 The policy remains fully within **core JACAL** and uses:
 
-• the root `Policy` wrapper\
-• required `PolicyType` properties\
-• a `CombinerInput` wrapper containing the rule\
-• a rule `Condition` expressed through `Apply`, `AttributeDesignator`,
-and `Value`
+- the root `Policy` wrapper
+- required `PolicyType` properties
+- a `CombinerInput` wrapper containing the rule
+- a rule `Condition` expressed through `Apply`, `AttributeDesignator` and `Value`
 
 No profile‑specific extensions are required.
 
@@ -257,10 +245,10 @@ No profile‑specific extensions are required.
 
 ## Permit Case
 
-• subject tenant-id = tenantA\
-• action id = access-tenant-resource\
-• resource type = tenant-resource\
-• resource tenant-id = tenantA
+- subject tenant-id = tenantA
+- action id = access-tenant-resource
+- resource type = tenant-resource
+- resource tenant-id = tenantA
 
 Result:
 
@@ -275,10 +263,10 @@ Under `deny‑unless‑permit`, the final result is **Permit**.
 
 ## Deny Case --- Cross‑Tenant Access
 
-• subject tenant-id = tenantA\
-• action id = access-tenant-resource\
-• resource type = tenant-resource\
-• resource tenant-id = tenantB
+- subject tenant-id = tenantA
+- action id = access-tenant-resource
+- resource type = tenant-resource
+- resource tenant-id = tenantB
 
 Result:
 
@@ -293,10 +281,10 @@ Under `deny‑unless‑permit`, the final result is **Deny**.
 
 ## Deny Case --- Incorrect Resource Type
 
-• subject tenant-id = tenantA\
-• action id = access-tenant-resource\
-• resource type = global-config\
-• resource tenant-id = tenantA
+- subject tenant-id = tenantA
+- action id = access-tenant-resource
+- resource type = global-config
+- resource tenant-id = tenantA
 
 Result:
 
@@ -308,8 +296,8 @@ The resource type comparison fails, preventing the rule from matching.
 
 ## Deny Case --- Missing Tenant Identifier
 
-• resource tenant-id attribute absent\
-• other attributes present and otherwise matching
+- resource tenant-id attribute absent
+- other attributes present and otherwise matching
 
 Result:
 
@@ -366,9 +354,9 @@ bag‑aware comparison functions.
 The tenant identifier used for the subject must originate from a
 **trusted identity context**, typically:
 
-• a verified authentication token\
-• an identity provider assertion\
-• a secure session record
+- a verified authentication token
+- an identity provider assertion
+- a secure session record
 
 The application must never rely on client‑supplied tenant identifiers.
 
@@ -385,10 +373,10 @@ patterns in modern SaaS architectures:
 
 Key concepts illustrated include:
 
-• enforcing organizational boundaries using attributes\
-• comparing subject and resource attributes\
-• safe evaluation under `deny‑unless‑permit`\
-• preventing cross‑tenant access when attributes are missing
+- enforcing organizational boundaries using attributes
+- comparing subject and resource attributes
+- safe evaluation under `deny‑unless‑permit`
+- preventing cross‑tenant access when attributes are missing
 
 Understanding this pattern is essential for designing secure
 multi‑tenant systems where infrastructure is shared but data must remain

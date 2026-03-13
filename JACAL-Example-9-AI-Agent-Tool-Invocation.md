@@ -10,10 +10,10 @@ AI agents interact with external services**.
 Many AI systems now rely on external APIs, tools, and data providers to
 complete tasks. Examples include:
 
-• calling web search APIs\
-• invoking payment systems\
-• retrieving knowledge from external databases\
-• interacting with third‑party SaaS platforms
+- calling web search APIs
+- invoking payment systems
+- retrieving knowledge from external databases
+- interacting with third‑party SaaS platforms
 
 These integrations introduce new governance risks. AI agents must be
 permitted to call only **approved services** and only when the **risk
@@ -21,8 +21,8 @@ level of the action falls within an authorized threshold**.
 
 This example demonstrates two important ABAC modeling patterns:
 
-• **external service approval attributes**\
-• **numeric risk-threshold comparisons**
+- **external service approval attributes**
+- **numeric risk-threshold comparisons**
 
 The policy controls whether an AI agent may perform the action
 **invoke-service** on a resource representing an external service
@@ -30,21 +30,21 @@ endpoint.
 
 Within core JACAL, the authorization logic is expressed using:
 
-• a top-level **Policy** element\
-• a **CombinerInput** wrapper containing a Rule\
-• a **Condition** built from **Apply**, **AttributeDesignator**, and
+- a top-level **Policy** element
+- a **CombinerInput** wrapper containing a Rule
+- a **Condition** built from **Apply**, **AttributeDesignator**, and
 **Value** expressions
 
 The ACAL schema requires:
 
-• `PolicyId`\
-• `Version`\
-• `CombiningAlgId`
+- `PolicyId`
+- `Version`
+- `CombiningAlgId`
 
 for `PolicyType`, and requires:
 
-• `Id`\
-• `Effect`
+- `Id`
+- `Effect`
 
 for `RuleType`.
 
@@ -78,14 +78,11 @@ This example uses attributes from three categories: **Subject**,
 
 ## Subject
 
-  ----------------------------------------------------------------------------------------------------
-  Attribute                                           Datatype             Description
-  --------------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:ai-agent:subject:agent-id         string               Identifier for the AI agent
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:ai-agent:subject:agent-id | string | Identifier for the AI agent |
+| urn:example:jacal:ai-agent:subject:max-risk-level | integer | Maximum permitted risk level for the agent |
 
-  urn:example:jacal:ai-agent:subject:max-risk-level   integer              Maximum permitted risk
-                                                                           level for the agent
-  ----------------------------------------------------------------------------------------------------
 
 These attributes describe the **operational risk tolerance of the AI
 agent**.
@@ -94,12 +91,10 @@ agent**.
 
 ## Action
 
-  -------------------------------------------------------------------------------------------------
-  Attribute                                      Datatype            Expected Value
-  ---------------------------------------------- ------------------- ------------------------------
-  urn:oasis:names:tc:acal:1.0:action:action-id   string              invoke-service
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:oasis:names:tc:acal:1.0:action:action-id | string | invoke-service |
 
-  -------------------------------------------------------------------------------------------------
 
 This attribute represents the invocation of an external service.
 
@@ -107,21 +102,13 @@ This attribute represents the invocation of an external service.
 
 ## Resource
 
-  ---------------------------------------------------------------------------------------------------------
-  Attribute                                                Datatype             Description
-  -------------------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:ai-agent:resource:type                 string               Identifies the resource as
-                                                                                an external service
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:ai-agent:resource:type | string | Identifies the resource as an external service |
+| urn:example:jacal:ai-agent:resource:service-id | string | Identifier for the external service |
+| urn:example:jacal:ai-agent:resource:service-risk-level | integer | Risk classification of the external service |
+| urn:example:jacal:ai-agent:resource:approval-status | string | Approval state of the service |
 
-  urn:example:jacal:ai-agent:resource:service-id           string               Identifier for the external
-                                                                                service
-
-  urn:example:jacal:ai-agent:resource:service-risk-level   integer              Risk classification of the
-                                                                                external service
-
-  urn:example:jacal:ai-agent:resource:approval-status      string               Approval state of the
-                                                                                service
-  ---------------------------------------------------------------------------------------------------------
 
 The **approval-status** attribute ensures the agent can only invoke
 approved services.
@@ -133,11 +120,10 @@ approved services.
 The policy permits service invocation **only when all of the following
 conditions are true**:
 
-• the action is **invoke-service**\
-• the resource type is **external-service**\
-• the resource approval-status is **approved**\
-• the agent's maximum permitted risk level is **greater than or equal to
-the service risk level**
+- the action is **invoke-service**
+- the resource type is **external-service**
+- the resource approval-status is **approved**
+- the agent's maximum permitted risk level is **greater than or equal to the service risk level**
 
 In other words:
 
@@ -302,11 +288,10 @@ The policy remains fully compliant with **core JACAL**.
 
 It uses:
 
-• the root `Policy` wrapper\
-• required `PolicyType` properties\
-• a `CombinerInput` wrapper containing the rule\
-• rule logic expressed using `Apply`, `AttributeDesignator`, and `Value`
-expressions
+- the root `Policy` wrapper
+- required `PolicyType` properties
+- a `CombinerInput` wrapper containing the rule
+- rule logic expressed using `Apply`, `AttributeDesignator`, and `Value` expressions
 
 No profiles or short identifiers are required.
 
@@ -316,13 +301,13 @@ No profiles or short identifiers are required.
 
 ## Permit Case
 
-• subject agent-id = agent42\
-• subject max-risk-level = 5\
-• action id = invoke-service\
-• resource type = external-service\
-• resource service-id = payments-api\
-• resource service-risk-level = 3\
-• resource approval-status = approved
+- subject agent-id = agent42
+- subject max-risk-level = 5
+- action id = invoke-service
+- resource type = external-service
+- resource service-id = payments-api
+- resource service-risk-level = 3
+- resource approval-status = approved
 
 Result:
 
@@ -338,9 +323,9 @@ Under `deny-unless-permit`, the final result is **Permit**.
 
 ## Deny Case --- Service Not Approved
 
-• subject max-risk-level = 5\
-• resource service-risk-level = 3\
-• resource approval-status = pending
+- subject max-risk-level = 5
+- resource service-risk-level = 3
+- resource approval-status = pending
 
 Result:
 
@@ -353,9 +338,9 @@ matching.
 
 ## Deny Case --- Risk Level Exceeds Threshold
 
-• subject max-risk-level = 3\
-• resource service-risk-level = 5\
-• resource approval-status = approved
+- subject max-risk-level = 3
+- resource service-risk-level = 5
+- resource approval-status = approved
 
 Result:
 
@@ -368,8 +353,8 @@ authorized risk threshold.
 
 ## Deny Case --- Missing Risk Attribute
 
-• resource service-risk-level attribute absent\
-• other attributes present and otherwise matching
+- resource service-risk-level attribute absent
+- other attributes present and otherwise matching
 
 Result:
 
@@ -389,9 +374,9 @@ prevent uncontrolled access to external services.
 
 Policies like this allow organizations to:
 
-• restrict which services agents may call\
-• limit risk exposure\
-• enforce approval processes for integrations
+- restrict which services agents may call
+- limit risk exposure
+- enforce approval processes for integrations
 
 ------------------------------------------------------------------------
 
@@ -425,10 +410,10 @@ interacting with external systems.
 
 Key concepts illustrated include:
 
-• external service approval attributes\
-• risk-based authorization thresholds\
-• numeric comparison functions\
-• safe evaluation under `deny-unless-permit`
+- external service approval attributes
+- risk-based authorization thresholds
+- numeric comparison functions
+- safe evaluation under `deny-unless-permit`
 
 This pattern is increasingly important as AI systems become more capable
 and autonomous in their interactions with external services.

@@ -10,10 +10,10 @@ editing profiles belonging to other users.
 
 Typical examples include:
 
-• updating personal information\
-• changing notification settings\
-• modifying contact information\
-• updating passwords or authentication preferences
+- updating personal information
+- changing notification settings
+- modifying contact information
+- updating passwords or authentication preferences
 
 From an authorization perspective this scenario illustrates one of the
 most fundamental **attribute‑based authorization patterns**:
@@ -35,21 +35,20 @@ The policy controls whether a subject may perform the action
 
 Within core JACAL the authorization logic is expressed using:
 
-• a top‑level **Policy** element\
-• a **CombinerInput** wrapper containing a Rule\
-• a **Condition** constructed from **Apply**, **AttributeDesignator**,
-and **Value** expressions
+- a top‑level **Policy** element
+- a **CombinerInput** wrapper containing a Rule
+- a **Condition** constructed from **Apply**, **AttributeDesignator** and **Value** expressions
 
 The ACAL core schema requires the following properties on `PolicyType`:
 
-• `PolicyId`\
-• `Version`\
-• `CombiningAlgId`
+- `PolicyId`
+- `Version`
+- `CombiningAlgId`
 
 and requires the following properties on `RuleType`:
 
-• `Id`\
-• `Effect`
+- `Id`
+- `Effect`
 
 The `Target` element is optional and not used in this example. All
 decision logic is expressed directly in the rule condition.
@@ -82,13 +81,10 @@ This example uses attributes from three categories: **Subject**,
 
 ## Subject
 
-  ---------------------------------------------------------------------------------------------
-  Attribute                                    Datatype             Description
-  -------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:identity:subject:user-id   string               Unique identifier for the
-                                                                    authenticated user
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:identity:subject:user-id | string | Unique identifier for the authenticated user |
 
-  ---------------------------------------------------------------------------------------------
 
 This attribute represents the identity of the user making the request.
 
@@ -96,9 +92,9 @@ This attribute represents the identity of the user making the request.
 
 ## Action
 
-  Attribute                                      Datatype   Expected Value
-  ---------------------------------------------- ---------- ----------------
-  urn:oasis:names:tc:acal:1.0:action:action-id   string     edit-profile
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:oasis:names:tc:acal:1.0:action:action-id | string | edit-profile |
 
 This attribute represents the operation the subject wants to perform.
 
@@ -106,15 +102,11 @@ This attribute represents the operation the subject wants to perform.
 
 ## Resource
 
-  -----------------------------------------------------------------------------------------------
-  Attribute                                      Datatype             Description
-  ---------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:identity:resource:type       string               Identifies the resource as
-                                                                      a user profile
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:identity:resource:type | string | Identifies the resource as a user profile |
+| urn:example:jacal:identity:resource:owner-id | string | Identifier of the user who owns the profile |
 
-  urn:example:jacal:identity:resource:owner-id   string               Identifier of the user who
-                                                                      owns the profile
-  -----------------------------------------------------------------------------------------------
 
 The resource owner identifier is the critical attribute used to
 determine authorization.
@@ -126,9 +118,9 @@ determine authorization.
 The policy permits profile editing **only when all of the following
 conditions are true**:
 
-• the action is **edit-profile**\
-• the resource type is **user-profile**\
-• the **subject user identifier matches the resource owner identifier**
+- the action is **edit-profile**
+- the resource type is **user-profile**
+- the **subject user identifier matches the resource owner identifier**
 
 In other words:
 
@@ -235,11 +227,10 @@ This ensures that users can edit only their own profiles.
 
 The policy remains fully within **core JACAL** and uses:
 
-• the root `Policy` wrapper\
-• required `PolicyType` properties\
-• a `CombinerInput` wrapper containing the rule\
-• a rule `Condition` expressed through `Apply`, `AttributeDesignator`,
-and `Value`
+- the root `Policy` wrapper
+- required `PolicyType` properties
+- a `CombinerInput` wrapper containing the rule
+- a rule `Condition` expressed through `Apply`, `AttributeDesignator` and `Value`
 
 No profiles or short identifiers are required.
 
@@ -249,10 +240,10 @@ No profiles or short identifiers are required.
 
 ## Permit Case
 
-• subject user-id = user123\
-• action id = edit-profile\
-• resource type = user-profile\
-• resource owner-id = user123
+- subject user-id = user123
+- action id = edit-profile
+- resource type = user-profile
+- resource owner-id = user123
 
 Result:
 
@@ -267,10 +258,10 @@ Under `deny‑unless‑permit`, the final result is **Permit**.
 
 ## Deny Case --- Identity Mismatch
 
-• subject user-id = user123\
-• action id = edit-profile\
-• resource type = user-profile\
-• resource owner-id = user789
+- subject user-id = user123
+- action id = edit-profile
+- resource type = user-profile
+- resource owner-id = user789
 
 Result:
 
@@ -285,10 +276,10 @@ Under `deny‑unless‑permit`, the final result is **Deny**.
 
 ## Deny Case --- Incorrect Action
 
-• subject user-id = user123\
-• action id = delete-account\
-• resource type = user-profile\
-• resource owner-id = user123
+- subject user-id = user123
+- action id = delete-account
+- resource type = user-profile
+- resource owner-id = user123
 
 Result:
 
@@ -300,8 +291,8 @@ The action comparison fails, so the permit rule does not match.
 
 ## Deny Case --- Missing Attribute
 
-• resource owner-id attribute absent\
-• other attributes present and otherwise matching
+- resource owner-id attribute absent
+- other attributes present and otherwise matching
 
 Result:
 
@@ -354,9 +345,9 @@ The PEP should not rely on user‑supplied identifiers in request
 payloads. Instead, identity attributes should be populated from a
 verified authentication context such as:
 
-• a session identity record\
-• a signed authentication token\
-• an identity provider assertion
+- a session identity record
+- a signed authentication token
+- an identity provider assertion
 
 ------------------------------------------------------------------------
 
@@ -371,17 +362,17 @@ patterns:
 
 The example illustrates:
 
-• attribute‑to‑attribute comparison\
-• identity‑based authorization decisions\
-• rule evaluation under `deny‑unless‑permit`\
-• safe handling of missing attributes through `MustBePresent`
+- attribute‑to‑attribute comparison
+- identity‑based authorization decisions
+- rule evaluation under `deny‑unless‑permit`
+- safe handling of missing attributes through `MustBePresent`
 
 This pattern forms the foundation for many real‑world capabilities
 including:
 
-• user profile management\
-• personal data editing\
-• account preference updates
+- user profile management
+- personal data editing
+- account preference updates
 
 Understanding this pattern is essential for designing secure
 identity‑centric authorization systems.

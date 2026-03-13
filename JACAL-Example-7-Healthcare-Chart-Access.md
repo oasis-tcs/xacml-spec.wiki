@@ -11,10 +11,10 @@ assigned to the patient**.
 Healthcare information systems must carefully control access to
 sensitive medical data. Typical systems include:
 
-• electronic health record (EHR) platforms\
-• clinical information systems\
-• hospital patient-management systems\
-• telemedicine platforms
+- electronic health record (EHR) platforms
+- clinical information systems
+- hospital patient-management systems
+- telemedicine platforms
 
 A common rule is that a clinician may view or update a patient chart
 **only if they are assigned to the patient's care team**.
@@ -34,28 +34,28 @@ In this case:
 
 This pattern appears frequently in sensitive data systems such as:
 
-• healthcare records\
-• legal case management systems\
-• financial advisory platforms\
-• research data governance systems
+- healthcare records
+- legal case management systems
+- financial advisory platforms
+- research data governance systems
 
 Within core JACAL, the authorization logic is expressed using:
 
-• a top-level **Policy** element\
-• a **CombinerInput** wrapper containing a Rule\
-• a **Condition** built from **Apply**, **AttributeDesignator**, and
+- a top-level **Policy** element
+- a **CombinerInput** wrapper containing a Rule
+- a **Condition** built from **Apply**, **AttributeDesignator**, and
 **Value** expressions
 
 The ACAL core schema requires the following properties for `PolicyType`:
 
-• `PolicyId`\
-• `Version`\
-• `CombiningAlgId`
+- `PolicyId`
+- `Version`
+- `CombiningAlgId`
 
 and requires the following properties for `RuleType`:
 
-• `Id`\
-• `Effect`
+- `Id`
+- `Effect`
 
 The optional `Target` element is not used in this example. All
 authorization logic is expressed directly in the rule condition.
@@ -88,17 +88,11 @@ This example uses attributes from three categories: **Subject**,
 
 ## Subject
 
-  ----------------------------------------------------------------------------------------------------
-  Attribute                                           Datatype             Description
-  --------------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:healthcare:subject:clinician-id   string               Unique identifier for the
-                                                                           clinician making the
-                                                                           request
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:healthcare:subject:clinician-id | string | Unique identifier for the clinician making the request |
+| urn:example:jacal:healthcare:subject:role | string | Role of the healthcare provider (doctor, nurse, specialist) |
 
-  urn:example:jacal:healthcare:subject:role           string               Role of the healthcare
-                                                                           provider (doctor, nurse,
-                                                                           specialist)
-  ----------------------------------------------------------------------------------------------------
 
 These attributes describe the clinician requesting access.
 
@@ -106,9 +100,9 @@ These attributes describe the clinician requesting access.
 
 ## Action
 
-  Attribute                                      Datatype   Expected Value
-  ---------------------------------------------- ---------- ----------------
-  urn:oasis:names:tc:acal:1.0:action:action-id   string     view-chart
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:oasis:names:tc:acal:1.0:action:action-id | string | view-chart |
 
 This attribute represents the request to view a patient's medical chart.
 
@@ -116,15 +110,11 @@ This attribute represents the request to view a patient's medical chart.
 
 ## Resource
 
-  --------------------------------------------------------------------------------------------------------------
-  Attribute                                                     Datatype             Description
-  ------------------------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:healthcare:resource:type                    string               Identifies the resource as
-                                                                                     a patient chart
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:healthcare:resource:type | string | Identifies the resource as a patient chart |
+| urn:example:jacal:healthcare:resource:assigned-clinician-id | string | Identifier of the clinician assigned to the patient |
 
-  urn:example:jacal:healthcare:resource:assigned-clinician-id   string               Identifier of the clinician
-                                                                                     assigned to the patient
-  --------------------------------------------------------------------------------------------------------------
 
 The `assigned-clinician-id` attribute represents the care-team
 assignment for the patient.
@@ -136,10 +126,9 @@ assignment for the patient.
 The policy permits chart access **only when all of the following
 conditions are true**:
 
-• the action is **view-chart**\
-• the resource type is **patient-chart**\
-• the **subject clinician identifier matches the resource assigned
-clinician identifier**
+- the action is **view-chart**
+- the resource type is **patient-chart**
+- the **subject clinician identifier matches the resource assigned clinician identifier**
 
 In other words:
 
@@ -266,11 +255,10 @@ The policy remains fully compliant with **core JACAL**.
 
 It uses:
 
-• the root `Policy` wrapper\
-• required `PolicyType` properties\
-• a `CombinerInput` wrapper containing the rule\
-• a rule `Condition` expressed through `Apply`, `AttributeDesignator`,
-and `Value` expressions
+- the root `Policy` wrapper
+- required `PolicyType` properties
+- a `CombinerInput` wrapper containing the rule
+- a rule `Condition` expressed through `Apply`, `AttributeDesignator` and `Value` expressions
 
 No profiles or short identifiers are required.
 
@@ -280,11 +268,11 @@ No profiles or short identifiers are required.
 
 ## Permit Case
 
-• subject clinician-id = clinician123\
-• subject role = doctor\
-• action id = view-chart\
-• resource type = patient-chart\
-• resource assigned-clinician-id = clinician123
+- subject clinician-id = clinician123
+- subject role = doctor
+- action id = view-chart
+- resource type = patient-chart
+- resource assigned-clinician-id = clinician123
 
 Result:
 
@@ -299,10 +287,10 @@ Under `deny-unless-permit`, the final result is **Permit**.
 
 ## Deny Case --- Assignment Mismatch
 
-• subject clinician-id = clinician123\
-• action id = view-chart\
-• resource type = patient-chart\
-• resource assigned-clinician-id = clinician987
+- subject clinician-id = clinician123
+- action id = view-chart
+- resource type = patient-chart
+- resource assigned-clinician-id = clinician987
 
 Result:
 
@@ -315,10 +303,10 @@ matching.
 
 ## Deny Case --- Incorrect Action
 
-• subject clinician-id = clinician123\
-• action id = update-system-config\
-• resource type = patient-chart\
-• resource assigned-clinician-id = clinician123
+- subject clinician-id = clinician123
+- action id = update-system-config
+- resource type = patient-chart
+- resource assigned-clinician-id = clinician123
 
 Result:
 
@@ -330,8 +318,8 @@ The action comparison fails, preventing the rule from matching.
 
 ## Deny Case --- Missing Assignment Attribute
 
-• resource assigned-clinician-id attribute absent\
-• other attributes present and otherwise matching
+- resource assigned-clinician-id attribute absent
+- other attributes present and otherwise matching
 
 Result:
 
@@ -355,9 +343,9 @@ rather than only on roles.
 
 This pattern is common in:
 
-• healthcare systems\
-• legal case management systems\
-• research collaboration platforms
+- healthcare systems
+- legal case management systems
+- research collaboration platforms
 
 ------------------------------------------------------------------------
 
@@ -391,9 +379,9 @@ require bag-aware comparison functions.
 The clinician identity attribute must originate from a **trusted
 authentication context**, such as:
 
-• a verified identity provider assertion\
-• a secure session identity record\
-• a signed authentication token
+- a verified identity provider assertion
+- a secure session identity record
+- a signed authentication token
 
 Client-supplied identifiers should never be trusted when determining
 authorization decisions.
@@ -412,10 +400,10 @@ equality**.
 
 Key concepts illustrated include:
 
-• relationship-based authorization\
-• attribute equality comparisons between subject and resource\
-• safe evaluation under `deny-unless-permit`\
-• protection against access when assignment attributes are missing
+- relationship-based authorization
+- attribute equality comparisons between subject and resource
+- safe evaluation under `deny-unless-permit`
+- protection against access when assignment attributes are missing
 
 Understanding this pattern is essential when designing authorization
 policies for systems that manage highly sensitive data such as

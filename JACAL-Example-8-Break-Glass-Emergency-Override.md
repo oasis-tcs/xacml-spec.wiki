@@ -14,10 +14,10 @@ access.
 
 Examples include:
 
-• emergency access to patient charts\
-• emergency control of industrial systems\
-• disaster response coordination systems\
-• security incident response tools
+- emergency access to patient charts
+- emergency control of industrial systems
+- disaster response coordination systems
+- security incident response tools
 
 In these cases the system must allow temporary authorization **only when
 an emergency override condition is explicitly declared**.
@@ -28,33 +28,32 @@ standard authorization rules**.
 However, such overrides must be carefully governed. Typical safeguards
 include:
 
-• explicit emergency indicators\
-• mandatory audit logging\
-• operational review of all emergency accesses
+- explicit emergency indicators
+- mandatory audit logging
+- operational review of all emergency accesses
 
 This example therefore demonstrates two key ACAL concepts:
 
-• **context‑based authorization** using environment attributes\
-• **NoticeExpression obligations** used to trigger audit logging or
-downstream actions
+- **context‑based authorization** using environment attributes
+- **NoticeExpression obligations** used to trigger audit logging or downstream actions
 
 Within core JACAL, the policy logic is expressed using:
 
-• a top‑level **Policy** element\
-• a **CombinerInput** wrapper containing a Rule\
-• a **Condition** built from **Apply**, **AttributeDesignator**, and
+- a top‑level **Policy** element
+- a **CombinerInput** wrapper containing a Rule
+- a **Condition** built from **Apply**, **AttributeDesignator**, and
 **Value** expressions
 
 The ACAL schema requires the following fields for `PolicyType`:
 
-• `PolicyId`\
-• `Version`\
-• `CombiningAlgId`
+- `PolicyId`
+- `Version`
+- `CombiningAlgId`
 
 and requires the following fields for `RuleType`:
 
-• `Id`\
-• `Effect`
+- `Id`
+- `Effect`
 
 The `Target` element is optional and is not used in this example.
 
@@ -88,44 +87,36 @@ This example uses attributes from four categories: **Subject**,
 
 ## Subject
 
-  ----------------------------------------------------------------------------------------------
-  Attribute                                     Datatype             Description
-  --------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:emergency:subject:user-id   string               Identifier of the user
-                                                                     invoking the action
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:emergency:subject:user-id | string | Identifier of the user invoking the action |
 
-  ----------------------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
 
 ## Action
 
-  -------------------------------------------------------------------------------------------------
-  Attribute                                      Datatype            Expected Value
-  ---------------------------------------------- ------------------- ------------------------------
-  urn:oasis:names:tc:acal:1.0:action:action-id   string              emergency-access
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:oasis:names:tc:acal:1.0:action:action-id | string | emergency-access |
 
-  -------------------------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
 
 ## Resource
 
-  --------------------------------------------------------------------------------------------
-  Attribute                                   Datatype             Description
-  ------------------------------------------- -------------------- ---------------------------
-  urn:example:jacal:emergency:resource:type   string               Identifies the protected
-                                                                   resource
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:emergency:resource:type | string | Identifies the protected resource |
 
-  --------------------------------------------------------------------------------------------
 
 ------------------------------------------------------------------------
 
 ## Environment
 
-  Attribute                                             Datatype   Expected Value
-  ----------------------------------------------------- ---------- ----------------
-  urn:example:jacal:emergency:environment:break-glass   boolean    true
+| Attribute | Datatype | Expected Value |
+|---|---|---|
+| urn:example:jacal:emergency:environment:break-glass | boolean | true |
 
 This attribute represents the explicit declaration of an emergency
 override condition.
@@ -137,8 +128,8 @@ override condition.
 The policy permits emergency access **only when all of the following
 conditions are true**:
 
-• the action is **emergency-access**\
-• the environment break‑glass indicator is **true**
+- the action is **emergency-access**
+- the environment break‑glass indicator is **true**
 
 When this occurs, the system permits access but attaches an **audit
 obligation** requiring the event to be recorded.
@@ -287,13 +278,11 @@ any request that does not satisfy the emergency condition results in
 
 This policy remains entirely within **core JACAL** and uses:
 
-• the root `Policy` wrapper\
-• required `PolicyType` properties\
-• a `CombinerInput` wrapper containing a Rule\
-• a rule `Condition` expressed through `Apply`, `AttributeDesignator`,
-and `Value` expressions\
-• a `NoticeExpression` used to attach an audit obligation to the Permit
-decision
+- the root `Policy` wrapper
+- required `PolicyType` properties
+- a `CombinerInput` wrapper containing a Rule
+- a rule `Condition` expressed through `Apply`, `AttributeDesignator` and `Value` expressions\
+- a `NoticeExpression` used to attach an audit obligation to the Permit decision
 
 ------------------------------------------------------------------------
 
@@ -301,10 +290,10 @@ decision
 
 ## Permit Case --- Emergency Override
 
-• subject user-id = clinician123\
-• action id = emergency-access\
-• resource type = patient-chart\
-• environment break-glass = true
+- subject user-id = clinician123
+- action id = emergency-access
+- resource type = patient-chart
+- environment break-glass = true
 
 Result:
 
@@ -320,10 +309,10 @@ associated audit obligation is returned.
 
 ## Deny Case --- No Emergency Condition
 
-• subject user-id = clinician123\
-• action id = emergency-access\
-• resource type = patient-chart\
-• environment break-glass = false
+- subject user-id = clinician123
+- action id = emergency-access
+- resource type = patient-chart
+- environment break-glass = false
 
 Result:
 
@@ -336,10 +325,10 @@ match.
 
 ## Deny Case --- Incorrect Action
 
-• subject user-id = clinician123\
-• action id = view-chart\
-• resource type = patient-chart\
-• environment break-glass = true
+- subject user-id = clinician123
+- action id = view-chart
+- resource type = patient-chart
+- environment break-glass = true
 
 Result:
 
@@ -351,8 +340,8 @@ The action comparison fails, preventing the rule from matching.
 
 ## Deny Case --- Missing Environment Attribute
 
-• environment break-glass attribute absent\
-• other attributes present and otherwise matching
+- environment break-glass attribute absent
+- other attributes present and otherwise matching
 
 Result:
 
@@ -373,9 +362,9 @@ the override condition is active.
 Break‑glass authorization should be accompanied by operational controls
 such as:
 
-• mandatory audit logging\
-• supervisory review\
-• time‑limited access windows
+- mandatory audit logging
+- supervisory review
+- time‑limited access windows
 
 The `NoticeExpression` attached to the permit decision allows the system
 to trigger downstream audit recording.
@@ -392,10 +381,10 @@ properties of the subject or resource.
 
 Examples include:
 
-• emergency indicators\
-• system operational state\
-• time of day\
-• network security posture
+- emergency indicators
+- system operational state
+- time of day
+- network security posture
 
 ------------------------------------------------------------------------
 
@@ -407,9 +396,9 @@ The PEP is responsible for executing these obligations.
 
 Typical implementations include:
 
-• logging events to an audit system\
-• notifying supervisory services\
-• recording justification for emergency access
+- logging events to an audit system
+- notifying supervisory services
+- recording justification for emergency access
 
 ------------------------------------------------------------------------
 
@@ -422,11 +411,11 @@ This example demonstrates how ACAL policies can safely support
 
 Key concepts illustrated include:
 
-• context‑based authorization using environment attributes\
-• controlled exceptions to normal authorization rules\
-• attaching obligations to authorization decisions using
+- context‑based authorization using environment attributes
+- controlled exceptions to normal authorization rules
+- attaching obligations to authorization decisions using
 `NoticeExpression`\
-• safe evaluation under `deny‑unless‑permit`
+- safe evaluation under `deny‑unless‑permit`
 
 The break‑glass pattern is widely used in systems that must balance
 **strict access control** with **operational safety during
