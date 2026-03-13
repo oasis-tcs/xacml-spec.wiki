@@ -17,7 +17,23 @@ A Short Identifier Set assigns a short human-readable alias to each
 full URI. Wherever an `IdentifierType` value appears in a JACAL
 document — `FunctionId`, `Category`, `AttributeId`, `DataType`,
 `CombiningAlgId`, notice obligation identifiers, and so on — the alias
-may be substituted for the full URI using the `{alias}` notation.
+may be substituted for the full URI.
+
+The ACAL specification (§7.1.2.3.8) defines three valid forms for an
+`IdentifierType` value:
+
+- **Full URI** — the complete identifier, e.g. `urn:oasis:names:tc:acal:1.0:function:string-equal`
+- **Bare alias name** — the alias alone, e.g. `string-equal` (simplest form)
+- **Embedded alias** — an alias enclosed in curly braces, optionally
+  preceded or followed by URI characters, e.g. `{string-equal}` or
+  `urn:example:{short-name}` (needed only when composing a partial-URI
+  substitution)
+
+The three cases are syntactically unambiguous: a value containing `{`
+uses the embedded form; a value matching the alias name pattern (starts
+with a letter, no colon) uses the bare form; otherwise it is a full URI.
+For pure aliases — the common case — the bare name is the simplest and
+most readable form.
 
 The PDP is responsible for resolving all aliases back to their full
 URIs before evaluation. From the perspective of the authorization
@@ -158,7 +174,7 @@ document.
     "PolicyId": "urn:example:jacal:policy:example",
     "Version": "1.0",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
-    "CombiningAlgId": "{deny-unless-permit}",
+    "CombiningAlgId": "deny-unless-permit",
     ...
   }
 }
@@ -170,7 +186,7 @@ application-defined aliases and the full ACAL core library of aliases
 are available in any policy that references the guide set.
 
 Inside the policy, every `IdentifierType` field that has a
-corresponding alias may use the `{alias}` substitution. This includes
+corresponding alias may be written as the bare alias name. This includes
 `FunctionId`, `Category`, `AttributeId`, `DataType`, `CombiningAlgId`,
 and notice obligation identifiers. String values such as rule `Id`,
 `Description`, and literal `Value` expressions are not identifiers and
@@ -178,7 +194,7 @@ are never substituted.
 
 The following sections show each of the ten guide policies restated
 using short IDs. The shorthand form is semantically identical to the
-full-URI form; the only change is the substitution of `{alias}` tokens
+full-URI form; the only change is the substitution of bare alias names
 for their corresponding full URIs.
 
 ------------------------------------------------------------------------
@@ -196,7 +212,7 @@ for their corresponding full URIs.
     "Version": "1.0",
     "Description": "Permit view access to website pages according to the page content tier and, where required, the subject account type.",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
-    "CombiningAlgId": "{deny-unless-permit}",
+    "CombiningAlgId": "deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
@@ -205,17 +221,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -225,13 +241,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{website-content-tier}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "website-content-tier",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -251,17 +267,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -271,13 +287,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{website-content-tier}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "website-content-tier",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -287,17 +303,17 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{or}",
+                    "FunctionId": "or",
                     "Expression": [
                       {
                         "Apply": {
-                          "FunctionId": "{string-equal}",
+                          "FunctionId": "string-equal",
                           "Expression": [
                             {
                               "AttributeDesignator": {
-                                "Category": "{access-subject}",
-                                "AttributeId": "{website-account-type}",
-                                "DataType": "{string}",
+                                "Category": "access-subject",
+                                "AttributeId": "website-account-type",
+                                "DataType": "string",
                                 "MustBePresent": true
                               }
                             },
@@ -307,13 +323,13 @@ for their corresponding full URIs.
                       },
                       {
                         "Apply": {
-                          "FunctionId": "{string-equal}",
+                          "FunctionId": "string-equal",
                           "Expression": [
                             {
                               "AttributeDesignator": {
-                                "Category": "{access-subject}",
-                                "AttributeId": "{website-account-type}",
-                                "DataType": "{string}",
+                                "Category": "access-subject",
+                                "AttributeId": "website-account-type",
+                                "DataType": "string",
                                 "MustBePresent": true
                               }
                             },
@@ -336,17 +352,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -356,13 +372,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{website-content-tier}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "website-content-tier",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -372,13 +388,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{website-account-type}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "website-account-type",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -407,7 +423,7 @@ for their corresponding full URIs.
     "Version": "1.0",
     "Description": "Permit access to administrative web application endpoints only for active subjects with the admin role.",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
-    "CombiningAlgId": "{deny-unless-permit}",
+    "CombiningAlgId": "deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
@@ -416,17 +432,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -436,13 +452,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{webapp-resource-type}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "webapp-resource-type",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -452,13 +468,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{webapp-access-zone}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "webapp-access-zone",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -468,13 +484,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{webapp-account-status}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "webapp-account-status",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -484,13 +500,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{webapp-role}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "webapp-role",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -519,7 +535,7 @@ for their corresponding full URIs.
     "Version": "1.0",
     "Description": "Permit editing of a user-profile resource only when the authenticated subject is the owner of that profile.",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
-    "CombiningAlgId": "{deny-unless-permit}",
+    "CombiningAlgId": "deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
@@ -528,17 +544,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -548,13 +564,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{webapp-resource-type}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "webapp-resource-type",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -564,21 +580,21 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{webapp-user-id}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "webapp-user-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{webapp-owner-id}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "webapp-owner-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       }
@@ -606,7 +622,7 @@ for their corresponding full URIs.
     "Version": "1.0",
     "Description": "Permit access to a tenant-scoped resource only when the subject tenant identifier matches the resource tenant identifier.",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
-    "CombiningAlgId": "{deny-unless-permit}",
+    "CombiningAlgId": "deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
@@ -615,17 +631,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -635,13 +651,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{saas-resource-type}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "saas-resource-type",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -651,21 +667,21 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{saas-subject-tenant-id}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "saas-subject-tenant-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{saas-resource-tenant-id}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "saas-resource-tenant-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       }
@@ -693,7 +709,7 @@ for their corresponding full URIs.
     "Version": "1.0",
     "Description": "Permit invocation of an API endpoint only when the subject granted scope matches the scope required by the endpoint.",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
-    "CombiningAlgId": "{deny-unless-permit}",
+    "CombiningAlgId": "deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
@@ -702,17 +718,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -722,13 +738,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{api-resource-type}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "api-resource-type",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -738,21 +754,21 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{api-granted-scope}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "api-granted-scope",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{api-required-scope}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "api-required-scope",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       }
@@ -780,7 +796,7 @@ for their corresponding full URIs.
     "Version": "1.0",
     "Description": "Permit approval of an expense request only when the subject is a manager in the same department and the request amount does not exceed the subject approval limit.",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
-    "CombiningAlgId": "{deny-unless-permit}",
+    "CombiningAlgId": "deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
@@ -789,17 +805,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -809,13 +825,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{finance-resource-type}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "finance-resource-type",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -825,13 +841,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{finance-role}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "finance-role",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -841,21 +857,21 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{finance-subject-department}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "finance-subject-department",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{finance-resource-department}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "finance-resource-department",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       }
@@ -864,21 +880,21 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{integer-greater-than-or-equal}",
+                    "FunctionId": "integer-greater-than-or-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{finance-approval-limit}",
-                          "DataType": "{integer}",
+                          "Category": "access-subject",
+                          "AttributeId": "finance-approval-limit",
+                          "DataType": "integer",
                           "MustBePresent": true
                         }
                       },
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{finance-amount}",
-                          "DataType": "{integer}",
+                          "Category": "resource",
+                          "AttributeId": "finance-amount",
+                          "DataType": "integer",
                           "MustBePresent": true
                         }
                       }
@@ -906,7 +922,7 @@ for their corresponding full URIs.
     "Version": "1.0",
     "Description": "Permit viewing of a patient record only when the subject is a clinician and the subject clinician identifier matches the assigned clinician identifier on the record.",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
-    "CombiningAlgId": "{deny-unless-permit}",
+    "CombiningAlgId": "deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
@@ -915,17 +931,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -935,13 +951,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{healthcare-resource-type}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "healthcare-resource-type",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -951,13 +967,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{healthcare-role}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "healthcare-role",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -967,21 +983,21 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{healthcare-clinician-id}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "healthcare-clinician-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{healthcare-assigned-clinician-id}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "healthcare-assigned-clinician-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       }
@@ -1009,7 +1025,7 @@ for their corresponding full URIs.
     "Version": "1.0",
     "Description": "Permit emergency viewing of a patient record only for a clinician when emergency override is asserted and justification has been provided, and require audit logging of the break-glass access.",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
-    "CombiningAlgId": "{deny-unless-permit}",
+    "CombiningAlgId": "deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
@@ -1018,17 +1034,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1038,13 +1054,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{healthcare-resource-type}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "healthcare-resource-type",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1054,13 +1070,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{healthcare-role}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "healthcare-role",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1070,17 +1086,17 @@ for their corresponding full URIs.
                 },
                 {
                   "AttributeDesignator": {
-                    "Category": "{environment}",
-                    "AttributeId": "{healthcare-emergency-override}",
-                    "DataType": "{boolean}",
+                    "Category": "environment",
+                    "AttributeId": "healthcare-emergency-override",
+                    "DataType": "boolean",
                     "MustBePresent": true
                   }
                 },
                 {
                   "AttributeDesignator": {
-                    "Category": "{environment}",
-                    "AttributeId": "{healthcare-justification-provided}",
-                    "DataType": "{boolean}",
+                    "Category": "environment",
+                    "AttributeId": "healthcare-justification-provided",
+                    "DataType": "boolean",
                     "MustBePresent": true
                   }
                 }
@@ -1089,34 +1105,34 @@ for their corresponding full URIs.
           },
           "NoticeExpression": [
             {
-              "Id": "{audit-break-glass}",
+              "Id": "audit-break-glass",
               "IsObligation": true,
               "AppliesTo": "Permit",
               "AttributeAssignmentExpression": [
                 {
-                  "AttributeId": "{healthcare-notice-event-type}",
+                  "AttributeId": "healthcare-notice-event-type",
                   "Expression": {
                     "Value": "break-glass-emergency-view"
                   }
                 },
                 {
-                  "AttributeId": "{healthcare-notice-clinician-id}",
+                  "AttributeId": "healthcare-notice-clinician-id",
                   "Expression": {
                     "AttributeDesignator": {
-                      "Category": "{access-subject}",
-                      "AttributeId": "{healthcare-clinician-id}",
-                      "DataType": "{string}",
+                      "Category": "access-subject",
+                      "AttributeId": "healthcare-clinician-id",
+                      "DataType": "string",
                       "MustBePresent": true
                     }
                   }
                 },
                 {
-                  "AttributeId": "{healthcare-notice-record-id}",
+                  "AttributeId": "healthcare-notice-record-id",
                   "Expression": {
                     "AttributeDesignator": {
-                      "Category": "{resource}",
-                      "AttributeId": "{healthcare-record-id}",
-                      "DataType": "{string}",
+                      "Category": "resource",
+                      "AttributeId": "healthcare-record-id",
+                      "DataType": "string",
                       "MustBePresent": true
                     }
                   }
@@ -1142,7 +1158,7 @@ for their corresponding full URIs.
     "Version": "1.0",
     "Description": "Permit invocation of an external service only when the subject is an AI agent, the service vendor is approved, and the service risk and data-classification levels do not exceed the agent's authorized limits.",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
-    "CombiningAlgId": "{deny-unless-permit}",
+    "CombiningAlgId": "deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
@@ -1151,17 +1167,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1171,13 +1187,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{ai-resource-type}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "ai-resource-type",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1187,13 +1203,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{ai-role}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "ai-role",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1203,13 +1219,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{ai-vendor-approval-status}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "ai-vendor-approval-status",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1219,21 +1235,21 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{integer-greater-than-or-equal}",
+                    "FunctionId": "integer-greater-than-or-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{ai-tool-risk-limit}",
-                          "DataType": "{integer}",
+                          "Category": "access-subject",
+                          "AttributeId": "ai-tool-risk-limit",
+                          "DataType": "integer",
                           "MustBePresent": true
                         }
                       },
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{ai-tool-risk-level}",
-                          "DataType": "{integer}",
+                          "Category": "resource",
+                          "AttributeId": "ai-tool-risk-level",
+                          "DataType": "integer",
                           "MustBePresent": true
                         }
                       }
@@ -1242,21 +1258,21 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{integer-greater-than-or-equal}",
+                    "FunctionId": "integer-greater-than-or-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{ai-data-clearance-level}",
-                          "DataType": "{integer}",
+                          "Category": "access-subject",
+                          "AttributeId": "ai-data-clearance-level",
+                          "DataType": "integer",
                           "MustBePresent": true
                         }
                       },
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{ai-data-classification-level}",
-                          "DataType": "{integer}",
+                          "Category": "resource",
+                          "AttributeId": "ai-data-classification-level",
+                          "DataType": "integer",
                           "MustBePresent": true
                         }
                       }
@@ -1284,7 +1300,7 @@ for their corresponding full URIs.
     "Version": "1.0",
     "Description": "Permit connection to an external endpoint only when the subject is an AI agent, the vendor is approved, and the endpoint passes anti-spoof validation checks.",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
-    "CombiningAlgId": "{deny-unless-permit}",
+    "CombiningAlgId": "deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
@@ -1293,17 +1309,17 @@ for their corresponding full URIs.
           "Effect": "Permit",
           "Condition": {
             "Apply": {
-              "FunctionId": "{and}",
+              "FunctionId": "and",
               "Expression": [
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{action}",
-                          "AttributeId": "{action-id}",
-                          "DataType": "{string}",
+                          "Category": "action",
+                          "AttributeId": "action-id",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1313,13 +1329,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{ep-resource-type}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "ep-resource-type",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1329,13 +1345,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{access-subject}",
-                          "AttributeId": "{ep-role}",
-                          "DataType": "{string}",
+                          "Category": "access-subject",
+                          "AttributeId": "ep-role",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1345,13 +1361,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{ep-vendor-approval-status}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "ep-vendor-approval-status",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1361,13 +1377,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{string-equal}",
+                    "FunctionId": "string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{ep-character-set-profile}",
-                          "DataType": "{string}",
+                          "Category": "resource",
+                          "AttributeId": "ep-character-set-profile",
+                          "DataType": "string",
                           "MustBePresent": true
                         }
                       },
@@ -1377,13 +1393,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{boolean-equal}",
+                    "FunctionId": "boolean-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{ep-mixed-script-detected}",
-                          "DataType": "{boolean}",
+                          "Category": "resource",
+                          "AttributeId": "ep-mixed-script-detected",
+                          "DataType": "boolean",
                           "MustBePresent": true
                         }
                       },
@@ -1393,13 +1409,13 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "{boolean-equal}",
+                    "FunctionId": "boolean-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
-                          "Category": "{resource}",
-                          "AttributeId": "{ep-normalized-domain-match}",
-                          "DataType": "{boolean}",
+                          "Category": "resource",
+                          "AttributeId": "ep-normalized-domain-match",
+                          "DataType": "boolean",
                           "MustBePresent": true
                         }
                       },
@@ -1440,11 +1456,9 @@ application-defined aliases.
 
 Short IDs replace `IdentifierType` values only. They do not apply to:
 
-• rule `Id` fields, which use `LocalIdentifierType` (a non-URI local
-name)\
-• string `Value` literals in expressions, which are application data\
-• JSON property names (`FunctionId`, `Category`, `AttributeId`, etc.),
-which are fixed by the JACAL schema
+- rule `Id` fields, which use `LocalIdentifierType` (a non-URI local name)
+- string `Value` literals in expressions, which are application data
+- JSON property names (`FunctionId`, `Category`, `AttributeId`, etc.), which are fixed by the JACAL schema
 
 The `PolicyId` values in these examples are retained as full URIs.
 While `PolicyId` is an `IdentifierType` and could in principle use a
@@ -1462,7 +1476,7 @@ responses. The PDP may choose which identifier sets to reference in a
 response and is responsible for ensuring correct URI resolution in the
 returned `Response` document. The `ShortIdSetReference` property
 appears on the `Result` type in the JACAL schema for this purpose, and
-attributes marked `IncludeInResult` may carry `{alias}` tokens
+attributes marked `IncludeInResult` may carry alias names
 consistent with the identifier sets in scope for that response.
 
 ------------------------------------------------------------------------
