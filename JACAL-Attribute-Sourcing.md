@@ -6,20 +6,31 @@
 
 A JACAL policy references attributes by identifier. For example, a rule might contain an `AttributeDesignator` with `AttributeId: "urn:example:jacal:healthcare:subject:role"`. When the PDP evaluates this designator, it expects the PDP Request to contain an `Attribute` element with that same `AttributeId`.
 
-The critical point is this: **the PDP does not fetch attribute values itself.** The PDP does not call out to LDAP, query a user database, or poll an external service to retrieve the role attribute. Instead, attribute values must be present in the authorization request when it arrives at the PDP, OR the PDP must be pre-configured with a Policy Information Point (PIP) to retrieve them.
+Attributes reach the PDP through one or both of two mechanisms:
 
-If neither is true — if an attribute is referenced in the policy but absent from the request and the PDP has no PIP configured to retrieve it — the attribute is missing. An `AttributeDesignator` with `MustBePresent: true` will return Indeterminate, which under the `deny-unless-permit` combining algorithm results in Deny.
+- **PEP-supplied attributes.** The PEP retrieves attribute values from external sources — identity providers, resource databases, runtime context — and includes them in the authorization request before sending it to the PDP.
+- **PDP-fetched attributes.** The PDP is configured with one or more Policy Information Points (PIPs) that it calls at evaluation time to retrieve attribute values not present in the request.
 
-This separation of concerns is intentional. It means:
-- The PDP is stateless and does not need to authenticate to external systems.
-- Authorization requests are self-contained and can be evaluated consistently.
-- Responsibility for attribute accuracy is explicit: whoever populates the request is responsible for providing correct attributes.
+Both mechanisms are valid and defined by the ACAL specification. Many deployments use a combination of both. The choice is an architectural decision driven by factors such as security boundaries (a PEP may not be authorized to access a sensitive PIP directly), attribute confidentiality (some attributes must not be visible to the PEP), and separation of concerns (PEPs need not know every attribute a policy may reference).
 
-## 2. The PEP→PIP→PDP Data Flow
+If an attribute is referenced in a policy but absent from the request and no PIP is configured to retrieve it, the attribute is missing. An `AttributeDesignator` with `MustBePresent: true` will return Indeterminate, which under the `deny-unless-permit` combining algorithm results in Deny.
 
-Authorization in ACAL-based systems follows a well-defined flow. Understanding this flow is essential to diagnosing authorization failures.
+This design is intentional. Regardless of whether attributes are supplied by the PEP or fetched by the PDP via a PIP, responsibility for attribute accuracy is explicit: whoever provides an attribute value is responsible for its correctness.
 
-### Step-by-Step Flow
+## 2. Attribute Flow Patterns
+
+ACAL supports two primary patterns for delivering attributes to the PDP. Understanding both patterns — and their tradeoffs — is essential to designing reliable authorization systems.
+
+### Pattern A: PEP-Assembled Attributes
+
+In this pattern, the PEP is responsible for gathering all required attribute values from PIPs before sending the authorization request to the PDP. The PDP evaluates the request using only the attributes supplied in it.
+
+**When to use this pattern:**
+- The PEP has network access to all required attribute sources.
+- All attributes are safe to expose to the PEP.
+- You want the PDP to remain stateless with no external dependencies at evaluation time.
+
+#### Step-by-Step Flow
 
 **1. Subject initiates an action.** A user makes an HTTP GET request to `/api/resource/123`, or a service calls an internal API, or a batch job attempts to read a file.
 
@@ -45,7 +56,7 @@ The PEP is the boundary between the untrusted external world and your applicatio
    - **Action attributes** are derived from the request itself (HTTP method, URL path, operation name).
    - **Environment attributes** come from system context (system clock, feature flags, runtime configuration).
 
-PIPs are external services or data sources. The PEP is responsible for calling them and assembling the results.
+PIPs are external services or data sources. In this pattern, the PEP is responsible for calling them and assembling the results into the authorization request.
 
 **5. The PEP constructs the JACAL Request.** With all attributes in hand, the PEP builds a JACAL `Request` document containing:
    - One or more `Attributes` elements, each with a Category (e.g., `access-subject`, `resource`, `action`, `environment`)
@@ -68,7 +79,7 @@ PIPs are external services or data sources. The PEP is responsible for calling t
 
 **10. The PEP enforces the decision.** If the decision is Permit, the PEP allows the request to proceed. If the decision is Deny, the PEP rejects the request with 403 Forbidden (or equivalent). If NotApplicable or Indeterminate, the PEP policy dictates the response (typically Deny).
 
-### Data Flow Diagram
+#### Data Flow Diagram
 
 ```
 ┌─────────────┐
@@ -142,16 +153,65 @@ PIPs are external services or data sources. The PEP is responsible for calling t
          └─────────┘
 ```
 
+### Pattern B: PDP-Fetched Attributes via PIP
+
+In this pattern, the PDP is configured with one or more PIPs that it calls directly at evaluation time to retrieve attribute values not present in the incoming request. The PEP sends a partial or minimal request, and the PDP resolves the remaining attributes as needed.
+
+**When to use this pattern:**
+- The PEP should not have access to a particular attribute source (for example, a high-sensitivity classification service or an internal risk-scoring system).
+- Certain attribute values must be kept confidential from the PEP (for example, security clearance levels or internal audit flags).
+- You want to decouple PEP implementation from knowledge of every attribute a policy may reference — the PDP retrieves what it needs without requiring the PEP to know policy internals.
+
+#### Flow
+
+```
+┌─────────────┐
+│   Subject   │
+│  initiates  │
+└──────┬──────┘
+       │ HTTP request / API call
+       ▼
+┌─────────────────┐
+│      PEP        │  Intercepts request, assembles available attributes
+└────────┬────────┘
+         │ Authorization request (may not include PDP-sourced attributes)
+         ▼
+┌────────────────────┐       ┌─────────────────┐
+│      PDP           │──────>│    PIP(s)        │
+│ (Policy Decision   │<──────│ (Attribute       │
+│  Point)            │ attrs │  Sources)        │
+│  Fetches missing   │       └─────────────────┘
+│  attrs via PIPs,   │
+│  evaluates rules   │
+└─────────┬──────────┘
+          │ Decision: Permit / Deny
+          ▼
+┌────────────────────┐
+│      PEP           │  Enforce decision
+└─────────┬──────────┘
+          │ Allow or Reject
+          ▼
+     ┌─────────┐
+     │ Request │
+     │Allowed/ │
+     │Rejected │
+     └─────────┘
+```
+
+In this pattern, an attribute absent from the request is not necessarily missing from the evaluation: the PDP may retrieve it from a configured PIP before the `AttributeDesignator` returns Indeterminate. Whether a given `AttributeDesignator` resolves to a value or to Indeterminate depends on whether the PDP has a PIP configured that can supply that attribute for the given request context.
+
+---
+
 ## 3. Common Attribute Sources by Category
 
 Different attribute categories typically come from different sources. Understanding which source is responsible for each attribute helps you design policies that can actually be evaluated.
 
 | Attribute Category | Typical Source | Example Attributes | Sourced By |
 |---|---|---|---|
-| **Subject** (access-subject) | Identity Provider (IdP) — OAuth2, OIDC, LDAP, internal identity database | user-id, display-name, email, roles, groups, tenant-id, department, approval-limit, clearance-level, MFA-status | PEP calls IdP; retrieves from JWT, LDAP query, or identity API |
-| **Resource** | Resource database, metadata service, or resource API | resource-id, owner-id, classification, data-tier, content-type, created-date, last-modified | PEP queries resource database; may cache results |
+| **Subject** (access-subject) | Identity Provider (IdP) — OAuth2, OIDC, LDAP, internal identity database | user-id, display-name, email, roles, groups, tenant-id, department, approval-limit, clearance-level, MFA-status | PEP retrieves from JWT, LDAP query, or identity API; or PDP fetches via PIP — common for sensitive attributes such as clearance level that should not pass through the PEP |
+| **Resource** | Resource database, metadata service, or resource API | resource-id, owner-id, classification, data-tier, content-type, created-date, last-modified | PEP queries resource database; or PDP fetches via PIP — useful when resource classification must be kept confidential from the PEP |
 | **Action** | Request context — derived from incoming request | action-id (e.g., "read", "write", "delete"), HTTP-method, operation-name, api-path | PEP derives from HTTP method, URL path, or operation name in request |
-| **Environment** | System context, runtime configuration, feature flags | current-time, current-date, emergency-flag, incident-mode, client-ip, client-country, tls-version, deployment-region | PEP reads from system clock, configuration service, or feature-flag provider |
+| **Environment** | System context, runtime configuration, feature flags | current-time, current-date, emergency-flag, incident-mode, client-ip, client-country, tls-version, deployment-region | PEP reads from system clock or configuration service; or PDP fetches via PIP for centrally managed context attributes |
 
 ## 4. Attribute Availability and Policy Design
 
@@ -192,7 +252,7 @@ This is a common failure mode in production. The policy is correctly written. Th
 **For every `AttributeDesignator` in your policy, know:**
 1. **What attribute is required?** (AttributeId)
 2. **What is the authoritative source?** (Which system owns this data?)
-3. **How does the PEP retrieve it?** (Which PIP is called, and what is the API?)
+3. **How is it retrieved?** (Does the PEP supply it in the request, or does the PDP fetch it from a configured PIP at evaluation time? Which system is responsible, and what is the API?)
 4. **What is the attribute format?** (DataType, value range, expected values)
 5. **Is it always available, or sometimes absent?** (Should `MustBePresent` be true or false?)
 

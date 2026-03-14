@@ -52,17 +52,11 @@ implementing ACAL-based authorization systems.
 
 The ACAL documentation set is organized into three complementary guides.
 
-  -----------------------------------------------------------------------
-  Document                            Purpose
-  ----------------------------------- -----------------------------------
-  Policy Examples Guide               Demonstrates real-world
-                                      authorization scenarios
-
-  Authoring Patterns Guide            Explains best practices for writing
-                                      policies
-
-  Architecture Guide (this document)  Explains runtime system behavior
-  -----------------------------------------------------------------------
+| Document | Purpose |
+|---|---|
+| Policy Examples Guide | Demonstrates real-world authorization scenarios |
+| Authoring Patterns Guide | Explains best practices for writing policies |
+| Architecture Guide (this document) | Explains runtime system behavior |
 
 The architecture guide focuses on **how authorization decisions are
 produced and enforced at runtime**.
@@ -73,21 +67,13 @@ produced and enforced at runtime**.
 
 An ACAL authorization system typically contains several core components.
 
-  -----------------------------------------------------------------------
-  Component                           Role
-  ----------------------------------- -----------------------------------
-  **PEP** (Policy Enforcement Point)  Intercepts requests and enforces
-                                      decisions
-
-  **PDP** (Policy Decision Point)     Evaluates authorization policies
-
-  **PIP** (Policy Information Point)  Supplies attribute values
-
-  **Policy Repository**               Stores ACAL/JACAL policies
-
-  **Attribute Sources**               Identity, resource, and context
-                                      data providers
-  -----------------------------------------------------------------------
+| Component | Role |
+|---|---|
+| **PEP** (Policy Enforcement Point) | Intercepts requests and enforces decisions |
+| **PDP** (Policy Decision Point) | Evaluates authorization policies |
+| **PIP** (Policy Information Point) | Supplies attribute values — called by the PEP, by the PDP, or by both |
+| **Policy Repository** | Stores ACAL/JACAL policies |
+| **Attribute Sources** | Identity, resource, and context data providers |
 
 These components work together to determine whether a request should be
 permitted.
@@ -139,19 +125,14 @@ Policies depend on attribute values describing the request.
 
 Attributes may originate from:
 
-  Source                Example Attributes
-  --------------------- --------------------------
-  Identity provider     user-id, role, tenant-id
-  Resource database     owner-id, classification
-  Runtime environment   IP address, time
-  External registries   vendor approval status
+| Source | Example Attributes |
+|---|---|
+| Identity provider | user-id, role, tenant-id |
+| Resource database | owner-id, classification |
+| Runtime environment | IP address, time |
+| External registries | vendor approval status |
 
-Attribute retrieval may occur through **Policy Information Points
-(PIPs)**. The PEP is responsible for populating the request with
-attribute values before sending it to the PDP. If a required attribute
-is not present in the request and the PDP has no PIP configured to
-fetch it, the AttributeDesignator returns Indeterminate, which under
-`deny-unless-permit` results in Deny.
+Attribute retrieval may occur through **Policy Information Points (PIPs)**. Attributes may be supplied by the PEP in the authorization request, fetched by the PDP from a configured PIP at evaluation time, or both — the ACAL specification supports all of these patterns. If a required attribute is absent from the request and no PIP is configured to retrieve it, the `AttributeDesignator` returns Indeterminate, which under `deny-unless-permit` results in Deny.
 
 For a detailed treatment of the PEP→PIP→PDP data flow and guidance on
 designing attribute sourcing for your deployment, see
@@ -163,12 +144,12 @@ designing attribute sourcing for your deployment, see
 
 ACAL policy evaluation produces one of several outcomes.
 
-  Result          Meaning
-  --------------- -----------------------
-  Permit          Access is allowed
-  Deny            Access is forbidden
-  NotApplicable   Policy does not apply
-  Indeterminate   Evaluation failed
+| Result | Meaning |
+|---|---|
+| Permit | Access is allowed |
+| Deny | Access is forbidden |
+| NotApplicable | Policy does not apply |
+| Indeterminate | Evaluation failed |
 
 In systems using **deny-unless-permit**, only explicit permits allow
 access.
@@ -200,9 +181,12 @@ Several common deployment models exist.
 
 The PDP is integrated directly into the application.
 
-Advantages: - low latency - simple architecture
+Advantages:
+- low latency
+- simple architecture
 
-Disadvantages: - difficult to share policies across systems
+Disadvantages:
+- difficult to share policies across systems
 
 ------------------------------------------------------------------------
 
@@ -210,10 +194,12 @@ Disadvantages: - difficult to share policies across systems
 
 Applications call a shared PDP service.
 
-Advantages: - centralized policy management - consistent authorization
-behavior
+Advantages:
+- centralized policy management
+- consistent authorization behavior
 
-Disadvantages: - network latency
+Disadvantages:
+- network latency
 
 ------------------------------------------------------------------------
 
@@ -221,9 +207,12 @@ Disadvantages: - network latency
 
 A local PDP runs alongside each service.
 
-Advantages: - reduced latency - centralized policy distribution
+Advantages:
+- reduced latency
+- centralized policy distribution
 
-Disadvantages: - operational complexity
+Disadvantages:
+- operational complexity
 
 ------------------------------------------------------------------------
 
