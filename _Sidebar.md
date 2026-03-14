@@ -1,7 +1,6 @@
 ## XACML / ACAL Specifications
 
 - [[Home]]
-- [[XACML v4.0 Working Draft|XACML-v4.0-WORKING-DRAFT]]
 - [[UML-based Core Model Proposal|Proposal-for-UML‐based-agnostic-Core-model-and-XML-JSON-schema-mapping-rules]]
 
 ---
