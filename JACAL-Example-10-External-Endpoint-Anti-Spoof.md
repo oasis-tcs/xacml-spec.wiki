@@ -164,7 +164,6 @@ only explicitly permitted requests succeed.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:action",
                           "AttributeId": "urn:oasis:names:tc:acal:1.0:action:action-id",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -182,7 +181,6 @@ only explicitly permitted requests succeed.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:external-endpoint:resource:type",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -200,7 +198,6 @@ only explicitly permitted requests succeed.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
                           "AttributeId": "urn:example:jacal:external-endpoint:subject:role",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -218,7 +215,6 @@ only explicitly permitted requests succeed.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:external-endpoint:resource:vendor-approval-status",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -236,7 +232,6 @@ only explicitly permitted requests succeed.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:external-endpoint:resource:character-set-profile",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -254,7 +249,6 @@ only explicitly permitted requests succeed.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:external-endpoint:resource:mixed-script-detected",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:boolean",
                           "MustBePresent": true
                         }
                       },
@@ -272,7 +266,6 @@ only explicitly permitted requests succeed.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:external-endpoint:resource:normalized-domain-match",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:boolean",
                           "MustBePresent": true
                         }
                       },

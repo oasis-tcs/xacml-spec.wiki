@@ -222,23 +222,19 @@ For example, a policy might contain a rule like:
 ```json
 {
   "Condition": {
-    "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
-    "Arguments": [
-      {
-        "AttributeDesignator": {
-          "AttributeId": "urn:example:jacal:finance:subject:approval-limit",
-          "DataType": "urn:oasis:names:tc:acal:1.0:datatype:integer",
-          "Category": "urn:oasis:names:tc:acal:1.0:category:access-subject",
-          "MustBePresent": true
-        }
-      },
-      {
-        "AttributeValue": {
-          "DataType": "urn:oasis:names:tc:acal:1.0:datatype:integer",
-          "Value": 10000
-        }
-      }
-    ]
+    "Apply": {
+      "FunctionId": "urn:oasis:names:tc:acal:1.0:function:integer-greater-than-or-equal",
+      "Expression": [
+        {
+          "AttributeDesignator": {
+            "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
+            "AttributeId": "urn:example:jacal:finance:subject:approval-limit",
+            "MustBePresent": true
+          }
+        },
+        { "Value": 10000 }
+      ]
+    }
   }
 }
 ```

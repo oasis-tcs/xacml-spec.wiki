@@ -100,12 +100,15 @@ However, if your system allows employees to belong to *multiple* departments, th
   "Apply": {
     "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-is-in",
     "Expression": [
-      {"Value": "finance"},
-      {"AttributeDesignator": {
-        "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
-        "AttributeId": "urn:example:hr-system:subject:department",
-        "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string"
-      }}
+      {
+        "Value": "finance"
+      },
+      {
+        "AttributeDesignator": {
+          "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
+          "AttributeId": "urn:example:hr-system:subject:department"
+        }
+      }
     ]
   }
 }
@@ -161,13 +164,16 @@ Here is the complete JACAL policy:
                   "Apply": {
                     "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
                     "Expression": [
-                      {"AttributeDesignator": {
-                        "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:action",
-                        "AttributeId": "urn:oasis:names:tc:acal:1.0:action:action-id",
-                        "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
-                        "MustBePresent": true
-                      }},
-                      {"Value": "view"}
+                      {
+                        "AttributeDesignator": {
+                          "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:action",
+                          "AttributeId": "urn:oasis:names:tc:acal:1.0:action:action-id",
+                          "MustBePresent": true
+                        }
+                      },
+                      {
+                        "Value": "view"
+                      }
                     ]
                   }
                 },
@@ -175,13 +181,16 @@ Here is the complete JACAL policy:
                   "Apply": {
                     "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
                     "Expression": [
-                      {"AttributeDesignator": {
-                        "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
-                        "AttributeId": "urn:example:hr-system:resource:type",
-                        "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
-                        "MustBePresent": true
-                      }},
-                      {"Value": "payroll-record"}
+                      {
+                        "AttributeDesignator": {
+                          "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
+                          "AttributeId": "urn:example:hr-system:resource:type",
+                          "MustBePresent": true
+                        }
+                      },
+                      {
+                        "Value": "payroll-record"
+                      }
                     ]
                   }
                 },
@@ -189,13 +198,16 @@ Here is the complete JACAL policy:
                   "Apply": {
                     "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
                     "Expression": [
-                      {"AttributeDesignator": {
-                        "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
-                        "AttributeId": "urn:example:hr-system:subject:employment-status",
-                        "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
-                        "MustBePresent": true
-                      }},
-                      {"Value": "active"}
+                      {
+                        "AttributeDesignator": {
+                          "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
+                          "AttributeId": "urn:example:hr-system:subject:employment-status",
+                          "MustBePresent": true
+                        }
+                      },
+                      {
+                        "Value": "active"
+                      }
                     ]
                   }
                 },
@@ -203,13 +215,16 @@ Here is the complete JACAL policy:
                   "Apply": {
                     "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
                     "Expression": [
-                      {"AttributeDesignator": {
-                        "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
-                        "AttributeId": "urn:example:hr-system:subject:department",
-                        "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
-                        "MustBePresent": true
-                      }},
-                      {"Value": "finance"}
+                      {
+                        "AttributeDesignator": {
+                          "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
+                          "AttributeId": "urn:example:hr-system:subject:department",
+                          "MustBePresent": true
+                        }
+                      },
+                      {
+                        "Value": "finance"
+                      }
                     ]
                   }
                 }

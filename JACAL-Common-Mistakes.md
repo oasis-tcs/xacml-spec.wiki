@@ -12,8 +12,16 @@ This chapter is a reference for policy authors who are getting unexpected result
   "Apply": {
     "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
     "Expression": [
-      {"AttributeDesignator": {"Category": "...:subject-category:access-subject", "AttributeId": "...subject:role", "DataType": "...:string", "MustBePresent": true}},
-      {"Value": "admin"}
+      {
+        "AttributeDesignator": {
+          "Category": "...:subject-category:access-subject",
+          "AttributeId": "...subject:role",
+          "MustBePresent": true
+        }
+      },
+      {
+        "Value": "admin"
+      }
     ]
   }
 }
@@ -29,8 +37,16 @@ When `subject.role = ["admin", "auditor"]`, `string-equal` receives a bag and a 
   "Apply": {
     "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-is-in",
     "Expression": [
-      {"Value": "admin"},
-      {"AttributeDesignator": {"Category": "...:subject-category:access-subject", "AttributeId": "...subject:role", "DataType": "...:string", "MustBePresent": true}}
+      {
+        "Value": "admin"
+      },
+      {
+        "AttributeDesignator": {
+          "Category": "...:subject-category:access-subject",
+          "AttributeId": "...subject:role",
+          "MustBePresent": true
+        }
+      }
     ]
   }
 }
@@ -98,7 +114,13 @@ Similarly, for strings, dates, and other types, the JSON representation in the r
 
 **WRONG:**
 ```json
-{"AttributeDesignator": {"AttributeId": "...subject:role", "MustBePresent": false, "Category": "...", "DataType": "..."}}
+{
+  "AttributeDesignator": {
+    "AttributeId": "...subject:role",
+    "MustBePresent": false,
+    "Category": "..."
+  }
+}
 ```
 
 When `subject.role` is absent, the AttributeDesignator returns an empty bag instead of Indeterminate. Depending on the function that processes the bag, the result may be false (the rule doesn't match) rather than Indeterminate.
@@ -110,7 +132,13 @@ When `subject.role` is absent, the AttributeDesignator returns an empty bag inst
 Use `MustBePresent: true` for every attribute your rule logic depends on:
 
 ```json
-{"AttributeDesignator": {"AttributeId": "...subject:role", "MustBePresent": true, "Category": "...", "DataType": "..."}}
+{
+  "AttributeDesignator": {
+    "AttributeId": "...subject:role",
+    "MustBePresent": true,
+    "Category": "..."
+  }
+}
 ```
 
 Reserve `MustBePresent: false` only for optional context attributes where the policy is explicitly designed to handle the absent case (e.g., an optional audit code that may or may not be provided).

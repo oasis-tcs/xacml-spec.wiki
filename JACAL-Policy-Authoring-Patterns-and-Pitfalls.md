@@ -102,13 +102,16 @@ to a singleton function, the result is **Indeterminate**, which under
   "Apply": {
     "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
     "Expression": [
-      {"AttributeDesignator": {
-        "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
-        "AttributeId": "...subject:role",
-        "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
-        "MustBePresent": true
-      }},
-      {"Value": "admin"}
+      {
+        "AttributeDesignator": {
+          "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
+          "AttributeId": "...subject:role",
+          "MustBePresent": true
+        }
+      },
+      {
+        "Value": "admin"
+      }
     ]
   }
 }
@@ -123,13 +126,16 @@ to a singleton function, the result is **Indeterminate**, which under
   "Apply": {
     "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-is-in",
     "Expression": [
-      {"Value": "admin"},
-      {"AttributeDesignator": {
-        "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
-        "AttributeId": "...subject:role",
-        "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
-        "MustBePresent": true
-      }}
+      {
+        "Value": "admin"
+      },
+      {
+        "AttributeDesignator": {
+          "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
+          "AttributeId": "...subject:role",
+          "MustBePresent": true
+        }
+      }
     ]
   }
 }

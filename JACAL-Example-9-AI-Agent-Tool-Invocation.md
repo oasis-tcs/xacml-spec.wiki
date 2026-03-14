@@ -164,7 +164,6 @@ unmatched requests result in **Deny**.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:action",
                           "AttributeId": "urn:oasis:names:tc:acal:1.0:action:action-id",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -182,7 +181,6 @@ unmatched requests result in **Deny**.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:ai-agent:resource:type",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -200,7 +198,6 @@ unmatched requests result in **Deny**.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
                           "AttributeId": "urn:example:jacal:ai-agent:subject:role",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -218,7 +215,6 @@ unmatched requests result in **Deny**.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:ai-agent:resource:vendor-approval-status",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -236,7 +232,6 @@ unmatched requests result in **Deny**.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
                           "AttributeId": "urn:example:jacal:ai-agent:subject:tool-risk-limit",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:integer",
                           "MustBePresent": true
                         }
                       },
@@ -244,7 +239,6 @@ unmatched requests result in **Deny**.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:ai-agent:resource:tool-risk-level",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:integer",
                           "MustBePresent": true
                         }
                       }
@@ -259,7 +253,6 @@ unmatched requests result in **Deny**.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
                           "AttributeId": "urn:example:jacal:ai-agent:subject:data-clearance-level",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:integer",
                           "MustBePresent": true
                         }
                       },
@@ -267,7 +260,6 @@ unmatched requests result in **Deny**.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:ai-agent:resource:data-classification-level",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:integer",
                           "MustBePresent": true
                         }
                       }

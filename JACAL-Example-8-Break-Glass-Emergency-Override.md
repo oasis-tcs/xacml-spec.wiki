@@ -167,7 +167,6 @@ any request that does not satisfy the emergency condition results in
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:action",
                           "AttributeId": "urn:oasis:names:tc:acal:1.0:action:action-id",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -185,7 +184,6 @@ any request that does not satisfy the emergency condition results in
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:healthcare:resource:type",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -203,7 +201,6 @@ any request that does not satisfy the emergency condition results in
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
                           "AttributeId": "urn:example:jacal:healthcare:subject:role",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -217,7 +214,6 @@ any request that does not satisfy the emergency condition results in
                   "AttributeDesignator": {
                     "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:environment",
                     "AttributeId": "urn:example:jacal:healthcare:environment:emergency-override",
-                    "DataType": "urn:oasis:names:tc:acal:1.0:data-type:boolean",
                     "MustBePresent": true
                   }
                 },
@@ -225,7 +221,6 @@ any request that does not satisfy the emergency condition results in
                   "AttributeDesignator": {
                     "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:environment",
                     "AttributeId": "urn:example:jacal:healthcare:environment:justification-provided",
-                    "DataType": "urn:oasis:names:tc:acal:1.0:data-type:boolean",
                     "MustBePresent": true
                   }
                 }
@@ -250,7 +245,6 @@ any request that does not satisfy the emergency condition results in
                     "AttributeDesignator": {
                       "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
                       "AttributeId": "urn:example:jacal:healthcare:subject:clinician-id",
-                      "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                       "MustBePresent": true
                     }
                   }
@@ -261,7 +255,6 @@ any request that does not satisfy the emergency condition results in
                     "AttributeDesignator": {
                       "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                       "AttributeId": "urn:example:jacal:healthcare:resource:record-id",
-                      "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                       "MustBePresent": true
                     }
                   }

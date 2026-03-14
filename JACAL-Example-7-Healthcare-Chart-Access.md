@@ -172,7 +172,6 @@ their assigned care responsibility.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:action",
                           "AttributeId": "urn:oasis:names:tc:acal:1.0:action:action-id",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -190,7 +189,6 @@ their assigned care responsibility.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:healthcare:resource:type",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -208,7 +206,6 @@ their assigned care responsibility.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
                           "AttributeId": "urn:example:jacal:healthcare:subject:role",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -226,7 +223,6 @@ their assigned care responsibility.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
                           "AttributeId": "urn:example:jacal:healthcare:subject:clinician-id",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       },
@@ -234,7 +230,6 @@ their assigned care responsibility.
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
                           "AttributeId": "urn:example:jacal:healthcare:resource:assigned-clinician-id",
-                          "DataType": "urn:oasis:names:tc:acal:1.0:data-type:string",
                           "MustBePresent": true
                         }
                       }

@@ -165,52 +165,48 @@ urn:oasis:names:tc:acal:1.0:combining-algorithm:first-applicable
     "PolicyId": "urn:example:jacal:healthcare:access-patient-record",
     "Version": "1.0",
     "CombiningAlgId": "urn:oasis:names:tc:acal:1.0:combining-algorithm:deny-unless-permit",
-    "Rules": [
+    "CombinerInput": [
       {
-        "RuleId": "urn:example:jacal:healthcare:rule:clinician-read",
-        "RuleEffect": "Permit",
-        "Condition": {
-          "FunctionId": "urn:oasis:names:tc:acal:1.0:function:and",
-          "Arguments": [
-            {
-              "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
-              "Arguments": [
+        "Rule": {
+          "Id": "PermitClinicianRead",
+          "Effect": "Permit",
+          "Condition": {
+            "Apply": {
+              "FunctionId": "urn:oasis:names:tc:acal:1.0:function:and",
+              "Expression": [
                 {
-                  "AttributeDesignator": {
-                    "AttributeId": "urn:example:jacal:healthcare:subject:role",
-                    "DataType": "urn:oasis:names:tc:acal:1.0:datatype:string",
-                    "Category": "urn:oasis:names:tc:acal:1.0:category:access-subject",
-                    "MustBePresent": true
+                  "Apply": {
+                    "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
+                    "Expression": [
+                      {
+                        "AttributeDesignator": {
+                          "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
+                          "AttributeId": "urn:example:jacal:healthcare:subject:role",
+                          "MustBePresent": true
+                        }
+                      },
+                      { "Value": "clinician" }
+                    ]
                   }
                 },
                 {
-                  "AttributeValue": {
-                    "DataType": "urn:oasis:names:tc:acal:1.0:datatype:string",
-                    "Value": "clinician"
-                  }
-                }
-              ]
-            },
-            {
-              "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
-              "Arguments": [
-                {
-                  "AttributeDesignator": {
-                    "AttributeId": "urn:example:jacal:healthcare:resource:record-type",
-                    "DataType": "urn:oasis:names:tc:acal:1.0:datatype:string",
-                    "Category": "urn:oasis:names:tc:acal:1.0:category:resource",
-                    "MustBePresent": true
-                  }
-                },
-                {
-                  "AttributeValue": {
-                    "DataType": "urn:oasis:names:tc:acal:1.0:datatype:string",
-                    "Value": "medical-record"
+                  "Apply": {
+                    "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
+                    "Expression": [
+                      {
+                        "AttributeDesignator": {
+                          "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
+                          "AttributeId": "urn:example:jacal:healthcare:resource:record-type",
+                          "MustBePresent": true
+                        }
+                      },
+                      { "Value": "medical-record" }
+                    ]
                   }
                 }
               ]
             }
-          ]
+          }
         }
       }
     ]
