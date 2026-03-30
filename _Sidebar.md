@@ -27,7 +27,7 @@
 - [[6 — Finance Expense Approval|JACAL-Example-6-Finance-Expense-Approval]]
 - [[7 — Healthcare Chart Access|JACAL-Example-7-Healthcare-Chart-Access]]
 - [[8 — Break-Glass Override|JACAL-Example-8-Break-Glass-Emergency-Override]]
-- [[9 — AI Agent Tool Invocation|JACAL-Example-9-AI-Agent-Tool-Invocation]]
+- [[9 — AI Agent MCP Gateway Tool Invocation|JACAL-Example-9-AI-Agent-Tool-Invocation]]
 - [[10 — External Endpoint|JACAL-Example-10-External-Endpoint-Anti-Spoof]]
 
 #### Reference

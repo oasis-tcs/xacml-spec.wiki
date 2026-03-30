@@ -1,39 +1,43 @@
-# Example 9 --- AI Agent External Service Invocation Policy
+# Example 9 --- AI Agent MCP Gateway Tool Invocation Policy
 
 ------------------------------------------------------------------------
 
 # 1. Scope and Value
 
 This example models a modern authorization scenario: **controlling how
-AI agents interact with external services**.
+AI agents invoke tools through an MCP gateway**.
 
-Many AI systems now rely on external APIs, tools, and data providers to
-complete tasks. Examples include:
+As Model Context Protocol (MCP) servers proliferate, organizations need
+more than simple per-server allowlists. They need a policy-driven way
+to decide:
 
-- calling web search APIs
-- invoking payment systems
-- retrieving knowledge from external databases
-- interacting with third‑party SaaS platforms
+- which MCP tools are approved for use
+- which tenant a tool belongs to
+- whether the tool's risk and data exposure fit the current session
+- whether the invocation is allowed in the current conversation mode
 
-These integrations introduce new governance risks. AI agents must be
-permitted to call only **approved services** and only when the **risk
-level of the action falls within an authorized threshold**.
+In this architecture, an internal **MCP gateway** acts as the **Policy
+Enforcement Point (PEP)**. The gateway brokers tool execution, assembles
+the authorization request, calls the PDP, and enforces the decision
+before forwarding the invocation to the target MCP server.
 
-This example demonstrates two important ABAC modeling patterns:
+This example demonstrates several important ABAC modeling patterns:
 
-- **external service approval attributes**
-- **numeric risk-threshold comparisons**
+- **MCP gateway as PEP**
+- **approved-tool registry enforcement**
+- **tenant isolation using attribute-to-attribute comparison**
+- **numeric risk and data-classification thresholds**
+- **conversation-mode-aware authorization**
 
-The policy controls whether an AI agent may perform the action
-**invoke-service** on a resource representing an external service
-endpoint.
+The policy controls whether an AI runtime may perform the action
+**invoke-tool** on a resource representing an MCP-exposed tool.
 
 Within core JACAL, the authorization logic is expressed using:
 
 - a top-level **Policy** element
 - a **CombinerInput** wrapper containing a Rule
 - a **Condition** built from **Apply**, **AttributeDesignator**, and
-**Value** expressions
+  **Value** expressions
 
 The ACAL schema requires:
 
@@ -54,25 +58,39 @@ The optional `Target` element is not used in this example.
 
 # 2. Deployment Context
 
-This policy is evaluated by a JACAL-compliant PDP. The AI runtime or
-orchestration layer (PEP) constructs an authorization request containing
-agent identity, risk tolerance, and target service classification before
-each tool invocation decision.
+This policy is evaluated by a JACAL-compliant PDP. The MCP gateway
+(PEP) constructs an authorization request before each tool execution
+decision.
 
-See [[JACAL-Architecture-and-Evaluation-Flow]] for the PEP/PDP/PIP interaction
-model and [[JACAL-Attribute-Sourcing]] for guidance on populating request
-attributes at runtime.
+At runtime, the flow is:
+
+1. A model session proposes an MCP tool call.
+2. The MCP gateway identifies the target server and tool.
+3. The gateway gathers subject, resource, action, and environment
+   attributes.
+4. The PDP evaluates the JACAL policy.
+5. The gateway either executes the tool call or blocks it.
+
+In many deployments, the gateway also performs **capability filtering**
+before tool execution. That is, it may use the same attribute model to
+decide which MCP servers and tools are shown to the model at all, then
+perform a second authorization check at execution time.
+
+See [[JACAL-Architecture-and-Evaluation-Flow]] for the PEP/PDP/PIP
+interaction model and [[JACAL-Attribute-Sourcing]] for guidance on
+populating request attributes at runtime.
 
 All attributes referenced in this policy use `MustBePresent: true`. If
-the runtime cannot establish the agent's risk tolerance or the service's
-classification, the rule returns Indeterminate, which under
-`deny-unless-permit` results in Deny.
+the gateway cannot establish a required attribute such as the tool's
+risk level or the conversation mode, the rule returns Indeterminate,
+which under `deny-unless-permit` results in Deny.
+
 ------------------------------------------------------------------------
 
 # 3. Authorization Model
 
-This example uses attributes from three categories: **Subject**,
-**Action**, and **Resource**.
+This example uses attributes from four categories: **Subject**,
+**Action**, **Resource**, and **Environment**.
 
 ------------------------------------------------------------------------
 
@@ -80,12 +98,16 @@ This example uses attributes from three categories: **Subject**,
 
 | Attribute | Datatype | Description |
 |---|---|---|
-| urn:example:jacal:ai-agent:subject:agent-id | string | Identifier for the AI agent |
-| urn:example:jacal:ai-agent:subject:max-risk-level | integer | Maximum permitted risk level for the agent |
+| urn:example:jacal:mcp:subject:role | string | Role of the caller represented to the PDP |
+| urn:example:jacal:mcp:subject:user-id | string | End-user identity associated with the session |
+| urn:example:jacal:mcp:subject:session-id | string | Session identifier for the AI interaction |
+| urn:example:jacal:mcp:subject:tenant-id | string | Tenant associated with the session |
+| urn:example:jacal:mcp:subject:tool-risk-limit | integer | Maximum tool risk level authorized for the session |
+| urn:example:jacal:mcp:subject:data-clearance-level | integer | Maximum data classification level authorized for the session |
 
+Expected role in this example:
 
-These attributes describe the **operational risk tolerance of the AI
-agent**.
+    ai-agent
 
 ------------------------------------------------------------------------
 
@@ -93,10 +115,7 @@ agent**.
 
 | Attribute | Datatype | Expected Value |
 |---|---|---|
-| urn:oasis:names:tc:acal:1.0:action:action-id | string | invoke-service |
-
-
-This attribute represents the invocation of an external service.
+| urn:oasis:names:tc:acal:1.0:action:action-id | string | invoke-tool |
 
 ------------------------------------------------------------------------
 
@@ -104,30 +123,61 @@ This attribute represents the invocation of an external service.
 
 | Attribute | Datatype | Description |
 |---|---|---|
-| urn:example:jacal:ai-agent:resource:type | string | Identifies the resource as an external service |
-| urn:example:jacal:ai-agent:resource:service-id | string | Identifier for the external service |
-| urn:example:jacal:ai-agent:resource:service-risk-level | integer | Risk classification of the external service |
-| urn:example:jacal:ai-agent:resource:approval-status | string | Approval state of the service |
+| urn:example:jacal:mcp:resource:type | string | Identifies the resource as an MCP-exposed tool |
+| urn:example:jacal:mcp:resource:server-id | string | Identifier for the target MCP server |
+| urn:example:jacal:mcp:resource:tool-name | string | Name of the target MCP tool |
+| urn:example:jacal:mcp:resource:tenant-id | string | Tenant that owns or governs the target tool |
+| urn:example:jacal:mcp:resource:registry-approval-status | string | Approval state from the internal MCP registry |
+| urn:example:jacal:mcp:resource:tool-risk-level | integer | Risk classification of the tool invocation |
+| urn:example:jacal:mcp:resource:data-classification-level | integer | Highest data sensitivity exposed by the tool |
 
+The resource attributes are typically sourced from an internal MCP
+registry or service catalog rather than from the model itself.
 
-The **approval-status** attribute ensures the agent can only invoke
-approved services.
+------------------------------------------------------------------------
+
+## Environment
+
+| Attribute | Datatype | Description |
+|---|---|---|
+| urn:example:jacal:mcp:environment:conversation-mode | string | Execution mode of the current AI session |
+
+Expected value in this example:
+
+    user-mediated
+
+This environment attribute lets the gateway distinguish between safer
+interactive sessions and higher-risk autonomous sessions.
 
 ------------------------------------------------------------------------
 
 # 4. What the Policy Is Intended to Do
 
-The policy permits service invocation **only when all of the following
+The policy permits tool invocation **only when all of the following
 conditions are true**:
 
-- the action is **invoke-service**
-- the resource type is **external-service**
-- the resource approval-status is **approved**
-- the agent's maximum permitted risk level is **greater than or equal to the service risk level**
+- the action is **invoke-tool**
+- the resource type is **mcp-tool**
+- the subject role is **ai-agent**
+- the target MCP tool is **approved** in the internal registry
+- the subject tenant matches the resource tenant
+- the conversation mode is **user-mediated**
+- the subject's tool risk limit is greater than or equal to the
+  resource tool risk level
+- the subject's data clearance level is greater than or equal to the
+  resource data classification level
 
 In other words:
 
-    subject.max-risk-level ≥ resource.service-risk-level
+    subject.tenant-id = resource.tenant-id
+
+and
+
+    subject.tool-risk-limit >= resource.tool-risk-level
+
+and
+
+    subject.data-clearance-level >= resource.data-classification-level
 
 Any request that fails these conditions does not match the permit rule
 and is denied.
@@ -142,15 +192,15 @@ unmatched requests result in **Deny**.
 ```json
 {
   "Policy": {
-    "PolicyId": "urn:example:jacal:policy:ai-agent-approved-external-service-invocation",
+    "PolicyId": "urn:example:jacal:policy:mcp-gateway-approved-tool-invocation",
     "Version": "1.0",
-    "Description": "Permit invocation of an external service only when the subject is an AI agent, the service vendor is approved, and the service risk and data-classification levels do not exceed the agent's authorized limits.",
+    "Description": "Permit MCP tool invocation only when the request originates from an AI agent session, the target tool is approved in the internal MCP registry, the tenant matches, the conversation mode is user-mediated, and the session's authorized risk and data thresholds are sufficient.",
     "CombiningAlgId": "urn:oasis:names:tc:acal:1.0:combining-algorithm:deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
-          "Id": "PermitApprovedExternalServiceInvocationWithinAuthorizedLimits",
-          "Description": "Permit tool invocation only when the service is approved and its risk and data-classification levels are within the AI agent's authorized limits.",
+          "Id": "PermitApprovedMcpToolInvocationWithinTenantAndRiskLimits",
+          "Description": "Permit tool invocation through the MCP gateway only when the tool is approved, scoped to the caller's tenant, executed in user-mediated mode, and within the session's risk and data thresholds.",
           "Effect": "Permit",
           "Condition": {
             "Apply": {
@@ -180,12 +230,12 @@ unmatched requests result in **Deny**.
                       {
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
-                          "AttributeId": "urn:example:jacal:ai-agent:resource:type",
+                          "AttributeId": "urn:example:jacal:mcp:resource:type",
                           "MustBePresent": true
                         }
                       },
                       {
-                        "Value": "external-service"
+                        "Value": "mcp-tool"
                       }
                     ]
                   }
@@ -197,7 +247,7 @@ unmatched requests result in **Deny**.
                       {
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
-                          "AttributeId": "urn:example:jacal:ai-agent:subject:role",
+                          "AttributeId": "urn:example:jacal:mcp:subject:role",
                           "MustBePresent": true
                         }
                       },
@@ -214,7 +264,7 @@ unmatched requests result in **Deny**.
                       {
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
-                          "AttributeId": "urn:example:jacal:ai-agent:resource:vendor-approval-status",
+                          "AttributeId": "urn:example:jacal:mcp:resource:registry-approval-status",
                           "MustBePresent": true
                         }
                       },
@@ -226,19 +276,57 @@ unmatched requests result in **Deny**.
                 },
                 {
                   "Apply": {
-                    "FunctionId": "urn:oasis:names:tc:acal:1.0:function:integer-greater-than-or-equal",
+                    "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
-                          "AttributeId": "urn:example:jacal:ai-agent:subject:tool-risk-limit",
+                          "AttributeId": "urn:example:jacal:mcp:subject:tenant-id",
                           "MustBePresent": true
                         }
                       },
                       {
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
-                          "AttributeId": "urn:example:jacal:ai-agent:resource:tool-risk-level",
+                          "AttributeId": "urn:example:jacal:mcp:resource:tenant-id",
+                          "MustBePresent": true
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Apply": {
+                    "FunctionId": "urn:oasis:names:tc:acal:1.0:function:string-equal",
+                    "Expression": [
+                      {
+                        "AttributeDesignator": {
+                          "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:environment",
+                          "AttributeId": "urn:example:jacal:mcp:environment:conversation-mode",
+                          "MustBePresent": true
+                        }
+                      },
+                      {
+                        "Value": "user-mediated"
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Apply": {
+                    "FunctionId": "urn:oasis:names:tc:acal:1.0:function:integer-greater-than-or-equal",
+                    "Expression": [
+                      {
+                        "AttributeDesignator": {
+                          "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
+                          "AttributeId": "urn:example:jacal:mcp:subject:tool-risk-limit",
+                          "MustBePresent": true
+                        }
+                      },
+                      {
+                        "AttributeDesignator": {
+                          "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
+                          "AttributeId": "urn:example:jacal:mcp:resource:tool-risk-level",
                           "MustBePresent": true
                         }
                       }
@@ -252,14 +340,14 @@ unmatched requests result in **Deny**.
                       {
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:subject-category:access-subject",
-                          "AttributeId": "urn:example:jacal:ai-agent:subject:data-clearance-level",
+                          "AttributeId": "urn:example:jacal:mcp:subject:data-clearance-level",
                           "MustBePresent": true
                         }
                       },
                       {
                         "AttributeDesignator": {
                           "Category": "urn:oasis:names:tc:acal:1.0:attribute-category:resource",
-                          "AttributeId": "urn:example:jacal:ai-agent:resource:data-classification-level",
+                          "AttributeId": "urn:example:jacal:mcp:resource:data-classification-level",
                           "MustBePresent": true
                         }
                       }
@@ -283,7 +371,8 @@ It uses:
 - the root `Policy` wrapper
 - required `PolicyType` properties
 - a `CombinerInput` wrapper containing the rule
-- rule logic expressed using `Apply`, `AttributeDesignator`, and `Value` expressions
+- rule logic expressed using `Apply`, `AttributeDesignator`, and
+  `Value` expressions
 
 No profiles or short identifiers are required.
 
@@ -293,65 +382,93 @@ No profiles or short identifiers are required.
 
 ## Permit Case
 
-- subject agent-id = agent42
-- subject max-risk-level = 5
-- action id = invoke-service
-- resource type = external-service
-- resource service-id = payments-api
-- resource service-risk-level = 3
-- resource approval-status = approved
+- subject role = ai-agent
+- subject user-id = u123
+- subject session-id = sess-789
+- subject tenant-id = acme
+- subject tool-risk-limit = 4
+- subject data-clearance-level = 3
+- action id = invoke-tool
+- resource type = mcp-tool
+- resource server-id = mcp.crm.prod
+- resource tool-name = createTicket
+- resource tenant-id = acme
+- resource registry-approval-status = approved
+- resource tool-risk-level = 2
+- resource data-classification-level = 2
+- environment conversation-mode = user-mediated
 
 Result:
 
 Permit.
 
-The service is approved and the risk comparison evaluates true:
+The tool is approved, the tenant matches, the session is
+user-mediated, and both numeric threshold checks evaluate true:
 
-    5 ≥ 3
+    4 >= 2
+
+and
+
+    3 >= 2
 
 Under `deny-unless-permit`, the final result is **Permit**.
 
 ------------------------------------------------------------------------
 
-## Deny Case --- Service Not Approved
+## Deny Case --- Tool Not Approved
 
-- subject max-risk-level = 5
-- resource service-risk-level = 3
-- resource approval-status = pending
-
-Result:
-
-Deny.
-
-The approval status comparison fails, preventing the permit rule from
-matching.
-
-------------------------------------------------------------------------
-
-## Deny Case --- Risk Level Exceeds Threshold
-
-- subject max-risk-level = 3
-- resource service-risk-level = 5
-- resource approval-status = approved
-
-Result:
-
-Deny.
-
-The risk comparison fails because the service risk exceeds the agent's
-authorized risk threshold.
-
-------------------------------------------------------------------------
-
-## Deny Case --- Missing Risk Attribute
-
-- resource service-risk-level attribute absent
+- subject tenant-id = acme
+- resource tenant-id = acme
+- resource registry-approval-status = pending
 - other attributes present and otherwise matching
 
 Result:
 
-The rule evaluates **Indeterminate** because the risk attribute is
-referenced with `MustBePresent: true`.
+Deny.
+
+The internal registry approval comparison fails, so the permit rule does
+not match.
+
+------------------------------------------------------------------------
+
+## Deny Case --- Cross-Tenant Tool Invocation
+
+- subject tenant-id = acme
+- resource tenant-id = globex
+- other attributes present and otherwise matching
+
+Result:
+
+Deny.
+
+The tenant comparison fails because the MCP tool belongs to a different
+tenant boundary.
+
+------------------------------------------------------------------------
+
+## Deny Case --- Autonomous Session
+
+- environment conversation-mode = agent-autonomous
+- other attributes present and otherwise matching
+
+Result:
+
+Deny.
+
+The conversation mode comparison fails. This policy permits execution
+only in user-mediated sessions.
+
+------------------------------------------------------------------------
+
+## Deny Case --- Missing Tool Classification Attribute
+
+- resource data-classification-level attribute absent
+- other attributes present and otherwise matching
+
+Result:
+
+The rule evaluates **Indeterminate** because the classification
+attribute is referenced with `MustBePresent: true`.
 
 Under `deny-unless-permit`, the final decision becomes **Deny**.
 
@@ -359,53 +476,90 @@ Under `deny-unless-permit`, the final decision becomes **Deny**.
 
 # 7. Implementation Notes and Considerations
 
-## AI Governance
+## MCP Gateway as PEP
 
-AI agents should operate under **explicit governance controls** to
-prevent uncontrolled access to external services.
+This example maps cleanly onto an enterprise MCP architecture:
 
-Policies like this allow organizations to:
+- the **model runtime** proposes a tool call
+- the **MCP gateway** acts as the PEP
+- the **JACAL PDP** evaluates the request
+- the **internal MCP registry** supplies authoritative tool metadata
 
-- restrict which services agents may call
-- limit risk exposure
-- enforce approval processes for integrations
-
-------------------------------------------------------------------------
-
-## Numeric Risk Threshold Modeling
-
-This example uses numeric comparison to enforce risk thresholds.
-
-    integer-greater-than-or-equal(max-risk-level, service-risk-level)
-
-This ensures that agents cannot invoke services classified above their
-permitted risk level.
+This separation is useful because the model should not be trusted to
+describe tool risk, tenant ownership, or approval status correctly.
 
 ------------------------------------------------------------------------
 
-## Service Registry Integration
+## Capability Filtering Versus Execution Authorization
 
-External service metadata such as approval status and risk
-classification should originate from a **trusted service registry**.
+In mature deployments, the same attribute model can drive two related
+controls:
 
-The registry acts as the authoritative source describing service
-trustworthiness.
+- **capability filtering**: which MCP servers and tools are injected
+  into model context
+- **execution authorization**: whether a proposed invocation is allowed
+  right now
+
+This example focuses on the execution decision, but the same attributes
+can also support pre-execution filtering at the gateway.
 
 ------------------------------------------------------------------------
+
+## Conversation Mode as an Environment Attribute
+
+MCP systems often support multiple operating modes, such as:
+
+- user-mediated sessions
+- background automation
+- agent-autonomous planning and execution
+
+Representing the mode as an **environment** attribute lets policy
+authors express different safety postures without changing application
+code.
+
+------------------------------------------------------------------------
+
+## Internal Registry Integration
+
+The `registry-approval-status`, `tool-risk-level`, and
+`data-classification-level` attributes should come from a trusted
+internal registry, service catalog, or governance database.
+
+This lets organizations separate:
+
+- public discovery of MCP servers
+- internal approval of MCP servers
+- runtime authorization of MCP tool execution
+
+------------------------------------------------------------------------
+
+## Natural Extension: Obligations
+
+A production deployment may add obligations for outcomes such as:
+
+- audit every permitted write-capable tool invocation
+- require human approval for higher-risk tools
+- mask selected fields before returning tool output
+
+Those patterns build naturally on this example and on the obligation
+mechanics described in [[JACAL-Requests-and-Responses]] and
+[[JACAL-Example-8-Break-Glass-Emergency-Override]].
 
 ------------------------------------------------------------------------
 
 # 8. Summary
 
-This example demonstrates how ACAL can govern **AI agent behavior** when
-interacting with external systems.
+This example demonstrates how ACAL can govern **AI agent access to MCP
+tools** through a policy-aware gateway.
 
 Key concepts illustrated include:
 
-- external service approval attributes
-- risk-based authorization thresholds
-- numeric comparison functions
-- safe evaluation under `deny-unless-permit`
+- MCP gateway as the policy enforcement point
+- approved-tool enforcement through an internal registry
+- tenant isolation using attribute-to-attribute comparison
+- conversation-mode-aware authorization
+- numeric risk and data-classification thresholds
 
-This pattern is increasingly important as AI systems become more capable
-and autonomous in their interactions with external services.
+This pattern is especially relevant as organizations move from
+experimental tool use toward managed MCP platforms with centralized
+governance.

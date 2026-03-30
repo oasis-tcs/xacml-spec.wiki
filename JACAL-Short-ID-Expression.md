@@ -125,13 +125,16 @@ attribute identifiers.
     { "Name": "healthcare-notice-clinician-id",    "Value": "urn:example:jacal:healthcare:notice:clinician-id" },
     { "Name": "healthcare-notice-record-id",       "Value": "urn:example:jacal:healthcare:notice:record-id" },
 
-    { "Name": "ai-resource-type",             "Value": "urn:example:jacal:ai-agent:resource:type" },
-    { "Name": "ai-role",                      "Value": "urn:example:jacal:ai-agent:subject:role" },
-    { "Name": "ai-vendor-approval-status",    "Value": "urn:example:jacal:ai-agent:resource:vendor-approval-status" },
-    { "Name": "ai-tool-risk-limit",           "Value": "urn:example:jacal:ai-agent:subject:tool-risk-limit" },
-    { "Name": "ai-tool-risk-level",           "Value": "urn:example:jacal:ai-agent:resource:tool-risk-level" },
-    { "Name": "ai-data-clearance-level",      "Value": "urn:example:jacal:ai-agent:subject:data-clearance-level" },
-    { "Name": "ai-data-classification-level", "Value": "urn:example:jacal:ai-agent:resource:data-classification-level" },
+    { "Name": "mcp-resource-type",             "Value": "urn:example:jacal:mcp:resource:type" },
+    { "Name": "mcp-role",                      "Value": "urn:example:jacal:mcp:subject:role" },
+    { "Name": "mcp-registry-approval-status",  "Value": "urn:example:jacal:mcp:resource:registry-approval-status" },
+    { "Name": "mcp-subject-tenant-id",         "Value": "urn:example:jacal:mcp:subject:tenant-id" },
+    { "Name": "mcp-resource-tenant-id",        "Value": "urn:example:jacal:mcp:resource:tenant-id" },
+    { "Name": "mcp-conversation-mode",         "Value": "urn:example:jacal:mcp:environment:conversation-mode" },
+    { "Name": "mcp-tool-risk-limit",           "Value": "urn:example:jacal:mcp:subject:tool-risk-limit" },
+    { "Name": "mcp-tool-risk-level",           "Value": "urn:example:jacal:mcp:resource:tool-risk-level" },
+    { "Name": "mcp-data-clearance-level",      "Value": "urn:example:jacal:mcp:subject:data-clearance-level" },
+    { "Name": "mcp-data-classification-level", "Value": "urn:example:jacal:mcp:resource:data-classification-level" },
 
     { "Name": "ep-resource-type",           "Value": "urn:example:jacal:external-endpoint:resource:type" },
     { "Name": "ep-role",                    "Value": "urn:example:jacal:external-endpoint:subject:role" },
@@ -1149,21 +1152,21 @@ for their corresponding full URIs.
 
 ------------------------------------------------------------------------
 
-## Example 9 --- AI Agent Approved External Service Invocation
+## Example 9 --- AI Agent MCP Gateway Tool Invocation
 
 ``` json
 {
   "Policy": {
-    "PolicyId": "urn:example:jacal:policy:ai-agent-approved-external-service-invocation",
+    "PolicyId": "urn:example:jacal:policy:mcp-gateway-approved-tool-invocation",
     "Version": "1.0",
-    "Description": "Permit invocation of an external service only when the subject is an AI agent, the service vendor is approved, and the service risk and data-classification levels do not exceed the agent's authorized limits.",
+    "Description": "Permit MCP tool invocation only when the request originates from an AI agent session, the target tool is approved in the internal MCP registry, the tenant matches, the conversation mode is user-mediated, and the session's authorized risk and data thresholds are sufficient.",
     "ShortIdSetReference": ["urn:example:jacal:guide:identifiers"],
     "CombiningAlgId": "deny-unless-permit",
     "CombinerInput": [
       {
         "Rule": {
-          "Id": "PermitApprovedExternalServiceInvocationWithinAuthorizedLimits",
-          "Description": "Permit tool invocation only when the service is approved and its risk and data-classification levels are within the AI agent's authorized limits.",
+          "Id": "PermitApprovedMcpToolInvocationWithinTenantAndRiskLimits",
+          "Description": "Permit tool invocation through the MCP gateway only when the tool is approved, scoped to the caller's tenant, executed in user-mediated mode, and within the session's risk and data thresholds.",
           "Effect": "Permit",
           "Condition": {
             "Apply": {
@@ -1192,12 +1195,12 @@ for their corresponding full URIs.
                       {
                         "AttributeDesignator": {
                           "Category": "resource",
-                          "AttributeId": "ai-resource-type",
+                          "AttributeId": "mcp-resource-type",
                           "DataType": "string",
                           "MustBePresent": true
                         }
                       },
-                      { "Value": "external-service" }
+                      { "Value": "mcp-tool" }
                     ]
                   }
                 },
@@ -1208,7 +1211,7 @@ for their corresponding full URIs.
                       {
                         "AttributeDesignator": {
                           "Category": "access-subject",
-                          "AttributeId": "ai-role",
+                          "AttributeId": "mcp-role",
                           "DataType": "string",
                           "MustBePresent": true
                         }
@@ -1224,7 +1227,7 @@ for their corresponding full URIs.
                       {
                         "AttributeDesignator": {
                           "Category": "resource",
-                          "AttributeId": "ai-vendor-approval-status",
+                          "AttributeId": "mcp-registry-approval-status",
                           "DataType": "string",
                           "MustBePresent": true
                         }
@@ -1235,12 +1238,51 @@ for their corresponding full URIs.
                 },
                 {
                   "Apply": {
+                    "FunctionId": "string-equal",
+                    "Expression": [
+                      {
+                        "AttributeDesignator": {
+                          "Category": "access-subject",
+                          "AttributeId": "mcp-subject-tenant-id",
+                          "DataType": "string",
+                          "MustBePresent": true
+                        }
+                      },
+                      {
+                        "AttributeDesignator": {
+                          "Category": "resource",
+                          "AttributeId": "mcp-resource-tenant-id",
+                          "DataType": "string",
+                          "MustBePresent": true
+                        }
+                      }
+                    ]
+                  }
+                },
+                {
+                  "Apply": {
+                    "FunctionId": "string-equal",
+                    "Expression": [
+                      {
+                        "AttributeDesignator": {
+                          "Category": "environment",
+                          "AttributeId": "mcp-conversation-mode",
+                          "DataType": "string",
+                          "MustBePresent": true
+                        }
+                      },
+                      { "Value": "user-mediated" }
+                    ]
+                  }
+                },
+                {
+                  "Apply": {
                     "FunctionId": "integer-greater-than-or-equal",
                     "Expression": [
                       {
                         "AttributeDesignator": {
                           "Category": "access-subject",
-                          "AttributeId": "ai-tool-risk-limit",
+                          "AttributeId": "mcp-tool-risk-limit",
                           "DataType": "integer",
                           "MustBePresent": true
                         }
@@ -1248,7 +1290,7 @@ for their corresponding full URIs.
                       {
                         "AttributeDesignator": {
                           "Category": "resource",
-                          "AttributeId": "ai-tool-risk-level",
+                          "AttributeId": "mcp-tool-risk-level",
                           "DataType": "integer",
                           "MustBePresent": true
                         }
@@ -1263,7 +1305,7 @@ for their corresponding full URIs.
                       {
                         "AttributeDesignator": {
                           "Category": "access-subject",
-                          "AttributeId": "ai-data-clearance-level",
+                          "AttributeId": "mcp-data-clearance-level",
                           "DataType": "integer",
                           "MustBePresent": true
                         }
@@ -1271,7 +1313,7 @@ for their corresponding full URIs.
                       {
                         "AttributeDesignator": {
                           "Category": "resource",
-                          "AttributeId": "ai-data-classification-level",
+                          "AttributeId": "mcp-data-classification-level",
                           "DataType": "integer",
                           "MustBePresent": true
                         }
@@ -1484,12 +1526,12 @@ consistent with the identifier sets in scope for that response.
 ## Choosing a Prefix Convention
 
 The guide uses domain-prefixed naming throughout: `website-`,
-`webapp-`, `saas-`, `api-`, `finance-`, `healthcare-`, `ai-`, and
+`webapp-`, `saas-`, `api-`, `finance-`, `healthcare-`, `mcp-`, and
 `ep-`. This convention keeps aliases unambiguous when multiple domains
 define attributes with the same local name. For example, `role` appears
-in the webapp, finance, healthcare, ai-agent, and external-endpoint
+in the webapp, finance, healthcare, MCP, and external-endpoint
 domains; the prefixes `webapp-role`, `finance-role`, `healthcare-role`,
-`ai-role`, and `ep-role` are distinct without requiring inspection of
+`mcp-role`, and `ep-role` are distinct without requiring inspection of
 the full URI.
 
 The `ep-` prefix abbreviates `external-endpoint`. It is the least

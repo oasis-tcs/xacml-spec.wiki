@@ -8,7 +8,8 @@ XACML 3.0. JACAL is its JSON serialization, governed by a strict
 JSON Schema that catches structural errors at validation time. This
 guide teaches the policy authoring model through ten worked examples
 drawn from real application domains, from simple content-tier gating
-to AI agent tool authorization with dual risk-level gates.
+to MCP gateway tool authorization with tenant, mode, and risk-aware
+controls.
 
 ---
 
@@ -56,7 +57,7 @@ pattern column indicates what is new in that example.
 | [[Example 6 — Finance Expense Approval\|JACAL-Example-6-Finance-Expense-Approval]] | Financial workflow | `integer-greater-than-or-equal`, numeric authorization model |
 | [[Example 7 — Healthcare Chart Access\|JACAL-Example-7-Healthcare-Chart-Access]] | Healthcare | Treatment-relationship enforcement via clinician-id comparison |
 | [[Example 8 — Break-Glass Emergency Override\|JACAL-Example-8-Break-Glass-Emergency-Override]] | Healthcare | Environment-category attributes, boolean conditions, `NoticeExpression` obligation with attribute assignment |
-| [[Example 9 — AI Agent Tool Invocation\|JACAL-Example-9-AI-Agent-Tool-Invocation]] | AI agent authorization | Dual integer gates (risk level + data classification), vendor approval status |
+| [[Example 9 — AI Agent MCP Gateway Tool Invocation\|JACAL-Example-9-AI-Agent-Tool-Invocation]] | AI / MCP gateway | MCP gateway as PEP, approved-tool registry enforcement, tenant comparison, environment mode check, dual integer gates |
 | [[Example 10 — External Endpoint Anti-Spoof\|JACAL-Example-10-External-Endpoint-Anti-Spoof]] | AI agent security | `boolean-equal` for negated boolean checks, multi-signal anti-spoof validation |
 
 ---
@@ -65,7 +66,7 @@ pattern column indicates what is new in that example.
 
 | Chapter | Contents |
 |---------|----------|
-| [[Short ID Expression\|JACAL-Short-ID-Expression]] | The ACAL short identifier mechanism, the guide's shared identifier set (44 application-defined aliases), and all ten policies rendered in short ID form |
+| [[Short ID Expression\|JACAL-Short-ID-Expression]] | The ACAL short identifier mechanism, the guide's shared identifier set (47 application-defined aliases), and all ten policies rendered in short ID form |
 | [[Combining Algorithms\|JACAL-Combining-Algorithms]] | All five standard ACAL combining algorithms with behavioral descriptions, a comparison table, security rationale for `deny-unless-permit`, and algorithm identifier URIs |
 | [[Attribute Sourcing\|JACAL-Attribute-Sourcing]] | The PEP→PIP→PDP attribute data flow, common attribute sources by category, `MustBePresent` design guidance, and a diagnostic checklist for unexpected Deny decisions |
 | [[Common Mistakes\|JACAL-Common-Mistakes]] | Seven documented authoring mistakes with wrong-versus-right JACAL examples: bag/singleton mismatch, reversed argument order, DataType mismatch, `MustBePresent: false`, wrong category URI, logic errors, and `string-is-in` argument order |
@@ -85,6 +86,7 @@ find the right example.
 | Tenant boundary | Example 4 |
 | OAuth scope match | Example 5 |
 | Numeric threshold (budget, risk level) | Examples 6, 9 |
+| MCP gateway tool authorization | Example 9 |
 | Attribute-to-attribute comparison | Examples 3, 4, 5, 7 |
 | Multi-valued attribute (bag) membership | Example 5 |
 | Environment / context attributes | Example 8 |

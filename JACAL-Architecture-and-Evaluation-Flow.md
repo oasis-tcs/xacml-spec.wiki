@@ -216,6 +216,30 @@ Disadvantages:
 
 ------------------------------------------------------------------------
 
+### MCP Gateway as Policy Enforcement Point
+
+In AI platform deployments, an internal MCP gateway can act as the
+**Policy Enforcement Point (PEP)** for model-initiated tool use.
+
+In this pattern, the gateway:
+
+- exposes only approved MCP servers and tools to the model runtime
+- gathers subject, resource, action, and environment attributes before
+  execution
+- calls a centralized PDP to authorize each tool invocation
+- enforces the returned decision and any obligations
+
+This pattern is especially useful when organizations need to separate:
+
+- public or developer-facing MCP discovery
+- internal approval of MCP servers and tools
+- runtime authorization of actual tool execution
+
+See [[JACAL-Example-9-AI-Agent-Tool-Invocation]] for a worked policy
+example using this deployment model.
+
+------------------------------------------------------------------------
+
 # 10. Debugging and Observability
 
 Effective authorization systems provide observability.
